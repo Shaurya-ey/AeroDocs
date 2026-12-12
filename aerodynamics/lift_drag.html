@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Lift and Drag</title>
+    </head>
+    <body>
+        <div class="wrapper">
+            <header class="site-header">
+                <a class="brand" href="../index.html">Aero<span>Docs</span></a>
+                <!-- nav bar -->
+                <nav class="site-nav" aria-labelledby="primary">
+                    <a href="aerodynamics/lift_drag.html" aria-current="page">Aerodynamics</a>
+                    <a href="">Research library</a>
+                </nav>
+                <!-- theme -->
+                <label class="theme">Light / dark</label>
+            </header>
+
+            <div class="container layout">
+                <!-- left sidebar with topics list -->
+                <nav class="sidebar">
+                    <details open>
+                        <summary>Aerodynamics</summary>
+                        <ul>
+                            <li><a href="../aerodynamics/lift_drag.html" aria-current="page">Lift and drag</a></li>
+                            <li><a href="../aerodynamics/lift_drag.html">Airfoils</a></li>
+                            <li><a href="../aerodynamics/flight_dynamics.html">Flight dynamics</a></li>
+                        </ul>
+                    </details>
+                    <!-- rest sections -->
+                    <details>
+                        <summary>Propulsion</summary>
+                    </details>
+                    <details>
+                        <summary>Avionics</summary>
+                    </details>
+                    <details>
+                        <summary>Electronics</summary>
+                    </details>
+                    <details>
+                        <sumamry>Communication</sumamry>
+                    </details>
+                    <details>
+                        <summary>Component library</summary>
+                    </details>
+                    <details>
+                        <summary>Research library</summary>
+                    </details>
+                </nav>
+
+                <!-- main page -->
+                <main class="article" id="main">
+                    <nav class="breadcrumb" aria-label="Breadcrumb">
+                        <ol>
+                            <li>
+                                <a href="../index.html">AeroDocs</a>
+                            </li>
+                            <li>
+                                Aerodynamics
+                            </li>
+                            <li aria-current="page">
+                                Lift and drag
+                            </li>
+                        </ol>
+                    </nav>
+
+                    <h1>Lift and drag</h1>
+                    <p>The two aerodynamic forces that set an aircraft's performance, and the coefficients engineers use to compare wings of different size.</p>
+                    <p>Category: Aerodynamics &middot; Subcategory: Aerodynamic performance &middot; Level: introductory undergraduate</p>
+                    
+                    <h2 id="definations">Definations</h2>
+                    <p>Air moving over a body exerts a pressure on its surface and a shear stress along it. Summed
+                        over the whole surface, these produce a single resultant force. By convention it is split
+                        relative to the oncoming flow: <mark>lift</mark> is the component perpendicular to the
+                        free-stream velocity, and <mark>drag</mark> is the component parallel to it, opposing
+                        motion.</p>
+                    <p>Lift is not a separate mechanism from pressure. It is the net effect of lower average
+                        pressure on the upper surface of a lifting wing and higher average pressure on the lower
+                        surface, together with the turning of the flow the wing produces.</p>
+
+                    <!-- figure -->
+                    <figure class="figure">
+                        <svg viewbox="0 0 560 240" role="img" aria-labelledby="fig1-title">
+                            <title id="fig1-title">
+                                Airfoil section with lift and drag directions relative to the free stream
+                            </title>
+                            <g fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M150 130 C 190 95, 300 90, 400 124 C 300 140, 200 146, 150 130 Z" fill="currentColor" fill-opacity="0.08"/>
+                                <line x1="150" y1="130" x2="400" y2="124" stroke-dasharray="4 4" stroke-width="1"/>
+                                <line x1="40" y1="110" x2="120" y2="110"/>
+                                <path d="M112 105 l8 5 l-8 5"/>
+                                <line x1="275" y1="105" x2="275" y2="35" stroke="#c9461d" stroke-width="2.5"/>
+                                <path d="M269 45 l6 -10 l6 10" stroke="#c9461d" stroke-width="2.5"/>
+                                <line x1="420" y1="124" x2="500" y2="124" stroke="#c9461d" stroke-width="2.5"/>
+                                <path d="M492 118 l8 6 l-8 6" stroke="#c9461d" stroke-width="2.5"/>
+                            </g>
+                            <g fill="currentColor" font-family="system-ui, sans-serif" font-size="13">
+                                <text x="40" y="100">Free stream</text>
+                                <text x="285" y="50">Lift L</text>
+                                <text x="440" y="114">Drag D</text>
+                                <text x="150" y="160">Chord line</text>
+                            </g>
+                            <text x="40" y="225" fill="currentColor" font-family="system-ui, sans-serif" font-size="11">
+                                Schematic, not to scale. Lift and drag are defined relative to the free
+                                stream, not the chord line.
+                            </text>
+                        </svg>
+
+                        <figcaption>
+                            Figure 1. Force directions on a two simensional airfoil.
+                        </figcaption>
+                    </figure>
+                    <h2 id="equations">Force equations</h2>
+                    <p>
+                    Forces scale with dynamic pressure, <code>q = &frac12;&rho;V&sup2;</code>, the
+                    wing's reference area, and a dimensionless coefficient that captures shape and
+                    angle of attack. 
+                    </p>
+                    <div class="tabs">
+                        <input type="radio" name="eq" id="tab-lift" checked>
+                        <label for="tab-lift">Lift</label>
+                        <input type="radio" name="eq" id="tab-drag">
+                        <label for="tab-drag">Drag</label>
+                        <input type="radio" name="eq" id="tab-polar">
+                        <label for="tab-polar">Drag polar</label>
+
+                        <div class="tab-content lift-content">
+                            <div class="equation">L = &frac12; &rho; V&sup2; S C<sub>L</sub></div>
+                            <p class="equation-info">
+                                &rho; air density, V true airspeed, S wing reference area, C<sub>L</sub>
+                                lift coefficient. Below stall, C<sub>L</sub> rises roughly linearly with
+                                angle of attack.
+                            </p>
+                        </div>
+
+                        <div class="tabs-content drag-content">
+                            <div class="equation">D = &frac12; &rho; V&sup; S C<sub>D</sub></div>
+                                <p class="equation-info">
+                                    C<sub>D</sub> is the total drag coefficient, the sum of the components
+                                    described below.
+                                </p>
+                            </div>
+
+                            <div class="tab-content polar-content">
+                                <div class="equation">
+                                    C<sub>D</sub> = C<sub>D0</sub> + C<sub>L</sub>&sup2; / (&pi; eAR)
+                                </div>
+                                <p class="equation-info">
+                                    C<sub>D0</sub> zero lift (parastatic) drag coefficient, e span efficiency
+                                    factor (1 for an ideal elliptical lift distribution, lower in practice), AR
+                                    aspect ratio b&sup2;/S. This parabiolic form is a standard approximation for
+                                    subsonic flight awaya from stall.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- types of drag... -->
+                        <h2 id="drag-types">Components of drag</h2>
+                        <div class="table-box">
+                            <table>
+                                <caption>Principal drag components for a subsonic aircraft.</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Component</th>
+                                        <th scope="col">Origin</th>
+                                        <th scope="col">Varies with</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                <tr>
+                                        <th scope="row">Skin friction</th>
+                                        <td>Shear stress in the boundary layer</td>
+                                        <td>Wetted area, Reynolds number, surface roughness</td>
+                                </tr> 
+                                <tr>
+                                        <th scope="row">Form (pressure) drag</th>
+                                        <td>Pressure imbalance from flow separation</td>
+                                        <td>Body shape, angle of attack</td>
+                                </tr>
+                                <tr>
+                                        <th scope="row">Induced drag</th>
+                                        <td>Wingtip vortices; the cost of producing lift on a finite wing</td>
+                                        <td>C<sub>L</sub>&sup2;, aspect ratio; falls as speed rises</td>
+                                </tr>
+                                <tr>
+                                        <th scope="row">Wave drag</th>
+                                        <td>Shock waves in transonic and supersonic flow</td>
+                                        <td>Mach number, thickness, sweep</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p>
+                            Skin friction and form drag are usually grouped as <em>parasitic</em> drag,
+                            which grows with V&sup2;. Induced drag shrinks as speed increases because less
+                            lift coefficient is needed. The sum has a minimum, which is why every aircraft
+                            has a best-range or best-endurance speed.
+                        </p>
+                        <figure class="figure">
+                            <svg viewBox="0 0 480 200" role="img" aria-label="Boundary layer velocity profiles">
+                                <g fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M40 172 H440" stroke-width="4"/>
+                                    <path d="M60 160 C160 125 300 105 440 85" stroke-dasharray="5 5"/>
+                                    <path d="M110 170 V134.0" stroke-opacity="0"/>
+                                    <path d="M110 170 h0"/>
+                                    <path d="M110 161 h22.5"/>
+                                    <path d="M110 152 h35.0"/>
+                                    <path d="M110 143 h44.0"/>
+                                    <path d="M110 134 h50" stroke="#c9461d" stroke-width="2.5"/>
+                                    <path d="M230 170 V114.0" stroke-opacity="0"/>
+                                    <path d="M230 170 h0"/>
+                                    <path d="M230 156 h22.5"/>
+                                    <path d="M230 142 h35.0"/>
+                                    <path d="M230 128 h44.0"/>
+                                    <path d="M230 114 h50" stroke="#c9461d" stroke-width="2.5"/>
+                                    <path d="M350 170 V94.0" stroke-opacity="0"/>
+                                    <path d="M350 170 h0"/>
+                                    <path d="M350 151 h22.5"/>
+                                    <path d="M350 132 h35.0"/>
+                                    <path d="M350 113 h44.0"/>
+                                    <path d="M350 94 h50" stroke="#c9461d" stroke-width="2.5"/>
+                                    <text x="48" y="25">Free stream</text>
+                                    <text x="300" y="75">Boundary layer edge</text>
+                                    <text x="48" y="192">Wall: velocity is zero (no-slip)</text>
+                                </g>
+                            </svg>
+                            <figcaption>
+                                Figure 2. Boundary layer growth along a surface. Velocity is zero at the wall
+                                and rises to the free stream value at the layer edge.
+                            </figcaption>
+                        </figure>
+                            <figure class="figure">
+                                <svg viewBox="0 0 480 260" role="img" aria-label="Drag against airspeed">
+                                    <g fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <path d="M50 20 V220 H450"/>
+                                        <path d="M50 212 C200 210 340 190 450 40" stroke-dasharray="6 4"/>
+                                        <path d="M50 40 C110 160 200 205 450 210" stroke-dasharray="2 4"/>
+                                        <path d="M50 38 C120 200 270 175 450 25" stroke="#c9461d" stroke-width="2.5"/>
+                                        <circle cx="209" cy="149" r="4" fill="#c9461d" stroke="none"/>
+                                        <text x="225" y="165">Minimum total drag</text>
+                                        <text x="360" y="95">Parasitic</text>
+                                        <text x="330" y="200">Induced</text>
+                                        <text x="300" y="45">Total</text>
+                                        <text x="400" y="240">Airspeed</text>
+                                        <text x="56" y="16">Drag</text>
+                                    </g>
+                                </svg>
+                                <figcaption>
+                                Figure 3. Schematic drag against airspeed. Parasitic drag rises with speed,
+                                induced drag falls, and their sum has a minimum.
+                                </figcaption>
+                            </figure>
+
+                            <h2 id="efficiency">Lift to drag ratio</h2>
+                            <p>
+                            L/D = C<sub>L</sub>/C<sub>D</sub> measures aerodynamic efficiency. With the
+                            parabolic drag polar, <mark>maximum L/D occurs where parasitic and induced drag
+                            are equal</mark>, at <code>C<sub>L</sub> = &radic;(C<sub>D0</sub> &pi; e
+                            AR)</code>. High-aspect-ratio sailplane wings achieve high L/D by cutting
+                            induced drag; low-drag fuselages and clean surfaces cut parasitic drag. 
+                            </p>
+                            <h3 id="worked-example"Worked example></h3>
+                            <details class="example">
+                                <summary>
+                                    Illustrative numbers for a small aircraft (not a specific type)
+                                </summary>
+                                <p>
+                                    Assume sea level standard density &rho; = 1.225 kg/m&sup3;, V = 50 m/s, S = 16
+                                    m&sup2;, C<sub>L</sub> = 0.5, C<sub>D0</sub> = 0.025, e = 0.8, AR = 8.
+                                </p>
+                                <p>
+                                Lift: L = &frac12;(1.225)(50)&sup2;(16)(0.5) &asymp; 12.25 kN.<br> Induced
+                                drag coefficient: 0.5&sup2; / (&pi;&middot;0.8&middot;8) &asymp; 0.0124, so
+                                C<sub>D</sub> &asymp; 0.0374.<br> Drag: D &asymp; 24.5 kN &times; 0.0374
+                                &asymp; 0.92 kN. L/D &asymp; 13.4. 
+                                </p>
+                            </details>
+
+                            <h2 id="references">References</h2>
+                            <ol class="references">
+                                <li>
+                                    J. D. Anderson Jr., <cite>Fundamentals of Aerodynamics</cite>, McGraw-Hill
+                                    (multiple editions). Standard university text for the definitions and
+                                    equations above.
+                                </li>
+                                <li>
+                                    NASA Glenn Research Center, <a href="https://www.grc.nasa.gov/www/k-12/airplane/index.html">Beginner's
+                                    Guide to Aeronautics</a>.
+                                </li>
+                                <li>
+                                    FAA, <a href="https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak">Pilot's
+                                    Handbook of Aeronautical Knowledge</a>, chapter on aerodynamics of flight.
+                                </li>
+                            </ol>
+
+                            <h2 id="related">Related articles</h2>
+                            <ul class="related">
+                                <li>
+                                    <a href="../research/">Research library: external resources</a>
+                                </li>
+                            </ul>
+                            <p class="back-top">
+                                <a class="button button-light" href="#main">Back to top</a>
+                            </p>
+
+                            <!-- prev next article links -->
+                            <nav class="page-links">
+                                <a class="prev" href="../index.html"><small>Previous</small>AeroDocs home</a>
+                                <a class="next" href="../aerodynamics/airfoils.html">
+                                    <small>Next</small>Airfoils
+                                </a>
+                            </nav>
+                </main>
+
+                <!-- right side, contents of page -->
+                    <nav class="contents">
+                    <h2>On this page</h2>
+                    <ul>
+                        <li><a href="#definitions">Definitions</a></li>
+                        <li><a href="#equations">Force equations</a></li>
+                        <li><a href="#drag-types">Components of drag</a></li>
+                        <li><a href="#efficiency">Lift-to-drag ratio</a></li>
+                        <li><a class="sub" href="#worked-example">Worked example</a></li>
+                        <li><a href="#references">References</a></li>
+                        <li><a href="#related">Related articles</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div> 
+    </body>
+</html>

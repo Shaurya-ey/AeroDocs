@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="tuf-8">
+        <title>Flight dynamics</title>
+        <link rel="stylesheet" href="">
+    </head>
+    <body>
+        <div class="wrapper">
+            <header class="header">
+                <a class="logo" href="../index.html">Aero<span>Docs</span></a>
+                <nav class="menu">
+                    <a href="../aerodynamics/lift-and-drag.html">Aerodynamics</a>
+                    <a href="../research/resources.html">Research library</a>
+                </nav>
+
+                <label class="theme-button" for="theme">Light / dark</label>
+            </header>
+
+            <div class="caontainer layout">
+                 <!-- left sidebar with topics list -->
+                 <nav class="sidebar">
+                    <details open>
+                        <summary>Aerodynamics</summary>
+                        <ul>
+                            <li><a href="../aerodynamics/lift_drag.html">Lift and drag</a></li>
+                            <li><a href="../research/">Research library</a></li>
+                            <li><a href="../aerodynamics/flight_dynamics.html" class="current">Flight dynamics</a></li>
+                        </ul>
+                    </details>
+
+                    <details>
+                        <summary>Propulsion</summary>
+                    </details>
+                    <details>
+                        <summary>Avionics</summary>
+                    </details>
+                    <details>
+                        <summary>Electronics</summary>
+                    </details>
+                    <details>
+                        <summary>Communication</summary>
+                    </details>
+                    <details>
+                        <summary>Components library</summary>
+                    </details>
+                    <details>
+                        <summary>Research library</summary>
+                    </details>
+                 </nav>
+
+                 <!-- main article -->
+                  <main class="article" id="main">
+                        <nav class="breadcrumb" aria-label="Breadcrumb">
+                            <ol>
+                                <li><a href="../index.html">AeroDocs</a></li>
+                                <li>Aerodynamics</li>
+                                <li>Flight dynamics</li>
+                            </ol>
+                        </nav>
+
+                        <h1>Flight dynamics</h1>
+                        <p class="intro">
+                            Flight dynamics describes how an aircraft responds when something disturbs it,
+                            and why some designs return to equilibrium on their own.
+                        </p>
+
+                        <p class="info">
+                            Category: Flight systems &middot; Subcategory: Stability and control &middot;
+                            Level: intermediate
+                        </p>
+
+                        <h2 id="axes">Body axes and controls</h2>
+                        <p>
+                            Motion is described in a frame fixed to the aircraft. Each rotation has a
+                            primary control surface.
+                        </p>
+                        <figure class="figure">
+                            <svg viewBox="0 0 420 240" role="img" aria-label="Aircraft body axes">
+                                <g fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <ellipse cx="200" cy="120" rx="70" ry="12" stroke-opacity=".4"/>
+                                    <path d="M200 120 H350 m-8 -5 l8 5 l-8 5" stroke="#c9461d" stroke-width="2.5"/>
+                                    <path d="M200 120 L120 70 m3 12 l-3 -12 l12 2" stroke="#c9461d" stroke-width="2.5"/>
+                                    <path d="M200 120 V215 m-5 -8 l5 8 l5 -8" stroke="#c9461d" stroke-width="2.5"/>
+                                    <text x="300" y="108">x: roll</text>
+                                    <text x="60" y="62">y: pitch</text>
+                                    <text x="212" y="205">z: yaw</text>
+                                </g>
+                            </svg>
+                            <figcaption>
+                                Figure 1. Body axes: x forward, y out of the right wing, z downward. Rotation
+                                about x is roll, about y pitch, about z yaw.
+                            </figcaption>
+                        </figure>
+                        <div class="table-box">
+                            <table>
+                                <caption>Axes and primary controls.</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Rotation</th>
+                                        <th scope="col">Axis</th>
+                                        <th scope="col">Control surfaces</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Roll</th>
+                                        <td>x, forward</td>
+                                        <td>Ailerons</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Pitch</th>
+                                        <td>y, right wing</td>
+                                        <td>Elevator</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Yaw</th>
+                                        <td>z, downward</td>
+                                        <td>Rudder</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <h2 id="static">Static stability</h2>
+                        <p>
+                            An aircraft is statically stable in patch if a nose-up disturbance produces a
+                            nose-down moment. In coefficient form this needs <code>dC<sub>m</sub>/d&alpha;
+                            &lt; 0</code>. The practical measure is the static margin:      
+                        </p>
+
+                        <div class="equation">Sm = (x<sub>np</sub> &minus; x<sub>cg</sub>) / c&#772;</div>
+                        <p class="equation-info">
+                            x<sub>np</sub> neutral point, x<sub>cg</sub> centre of gravity, c&#772; mean
+                            aerodynamic chord, all measured from the same reference. 
+                        </p>
+                        <p>
+                            <mark>The centre of gravity must sit ahead of the neutral point for pitch
+                            stability.</mark> Moving it aft reduces the margin and makes the aircraft more
+                            responsive and less stable. For a model rocket the same idea appears as the
+                            centre of pressure lying behind the centre of gravity.
+                        </p>
+
+                        <h2 id="dynamic">Dynamic modes</h2>
+                        <div class="table-box">
+                            <table>
+                                <caption>Classical dynamic modes of a conventional aircraft.</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Mode</th>
+                                        <th scope="col">Axis group</th>
+                                        <th scope="col">Character</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Short period</th>
+                                        <td>Logitudinal</td>
+                                        <td>Fast, well damped pitch and angle of attack oscillation</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Phugoid</th>
+                                        <td>Longitudinal</td>
+                                        <td>Slow exchange of speed and height at nearly constant angle of attack</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Dutch roll</th>
+                                        <td>Lateral directional</td>
+                                        <td>Coupled yaw and roll oscillation</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Roll subsidence</th>
+                                        <td>Lateral-directional</td>
+                                        <td>Slow divergence or convergence of a banked turn</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p>
+                           Static stability is necessary but not sufficient. Each mode also needs adequate
+                           damping, which is what flight control systems often supply on aircraft that are
+                           only marginally stable. 
+                        </p>
+
+                        <h2 id="references">References</h2>
+                        <ol class="references">
+                            <li>
+                                B. Etkinand L. D. Reild, <cite>Dynamics of Flight: Stability and
+                                    Control</cite>, Wiley.
+                            </li>
+                            <li>
+                                FAA, <a href="https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak">Pilot's
+                                Handbook of Aeronautical Knowledge</a>.
+                            </li>
+                        </ol>
+
+                        <!-- previous / next article links -->
+                        <nav class="page-links">
+                            <a class="prev" href="../aerodynamics/airfoils.html">
+                                <small>Previous</small>Airfoils
+                            </a>
+                            <a class="next" href="../propulsion/rocket-propulsion.html">
+                                <small>Next</small>Rocket propulsion
+                            </a>
+                        </nav>
+                  </main>
+
+                  <!-- right side, contents of page -->
+                  <nav class="contents">
+                    <h2>On this page</h2>
+                    <ul>
+                        <li><a href="#axes">Body axes and controls</a></li>
+                        <li><a href="#static">Static stability</a></li>
+                        <li><a href="#dynamic">Dynamic modes</a></li>
+                        <li><a href="#references">References</a></li>
+                    </ul>
+                  </nav>
+            </div>
+        </div>
+    </body>
+</html>

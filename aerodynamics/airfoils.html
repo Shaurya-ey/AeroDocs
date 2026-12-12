@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Airfoils</title>
+        <link rel="stylesheet" href="">
+    </head>
+    <body>
+        <div class="wrapper">
+            <!-- header bar - logo, links and light/dark mode -->
+            <header class="header">
+                <a class="logo" href="../index.html">Aero<span>Docs</span></a>
+                <!-- menu -->
+                <nav class="menu">
+                    <a href="../aerodynamics/lift_drag.html">Aerodynamics</a>
+                    <a href="../research">Research library</a>
+                </nav>
+                <!-- website theme -->
+                <label class="theme-button" for="theme">Light / dark</label>
+            </header>
+            <div class="container layout">
+                <!-- left sidebar with topics list -->
+                <nav class="sidebar">
+                    <details open>
+                        <summary>Aerodynamics</summary>
+                        <ul>
+                            <li><a href="../aerodynamics/lift_drag.html">Lift and Drag</a></li>
+                            <li><a href="../aerodynamics/airfoils.html">Airfoils</a></li>
+                            <li><a href="../aerodynamics/flight_dynamics.html">Flight dynamics</a></li>
+                        </ul>
+                    </details>
+                    
+                    <!-- rest sections -->
+                    <details>
+                        <summary>Propulsion</summary>
+                    </details>
+                    <details>
+                        <summary>Avionics</summary>
+                    </details>
+                    <details>
+                        <summary>Electronics</summary>
+                    </details>
+                    <details>
+                        <sumamry>Communication</sumamry>
+                    </details>
+                    <details>
+                        <summary>Component library</summary>
+                    </details>
+                    <details>
+                        <summary>Research library</summary>
+                    </details>
+                </nav>
+
+
+              <!-- main content of page -->
+               <main class="article" id="main">
+                    <nav class="breadcrumb" aria-label="Breadcrumb">
+                        <ol>
+                            <li><a href="../index.html">AeroDocs</a></li>
+                            <li>Aerodynamics</li>
+                            <li>Airfoils</li>
+                        </ol>
+                    </nav>
+                    <h1>Airfoils</h1>
+                    <p class="intro">
+                        An airfoil is the cross-section of a wing. A few geometric parameters decide how much lift it makes and where it stalls.
+                    </p>
+                    <p class="info">
+                        Category: Aerodynamics &middot; Subcategory: Airfoils and wing geometry &middot;
+                        Level 1 : introductory undergraduate
+                    </p>
+                    <h2 id="geometry">Geometry</h2>
+                    <p>
+                        The <mark>chord</mark> is the straight line from leading edege to trailing edge.
+                        <mark>Camber</mark> is the curvature of the mean line betwween the surfaces, and
+                        thickness is measured perpendicular to that line. Angle of attack is the angle between 
+                        the chord and the oncoming flow.
+                    </p>
+                    <figure class="figure">
+                        <svg viewbox="0 0 480 200" role="img" aria-label="Airfoil nomenclature">
+                            <g fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M80 100 C120 55 300 58 400 100 C300 122 130 135 80 100 Z" fill="currentColor" fill-opacity=".08"/>
+                                <path d="M80 100 H400" stroke-dasharray="5 4"/>
+                                <path d="M80 100 C150 88 300 86 400 100" stroke="#c9461d"/>
+                                <path d="M180 68 V122" stroke-width="1"/>
+                                <text x="30" y="90">Leading edge</text>
+                                <text x="395" y="90">Trailing edge</text>
+                                <text x="215" y="160">Chord c</text>
+                                <text x="190" y="82">Camber line</text>
+                                <text x="185" y="132">Thickness</text>
+                            </g>
+                        </svg>
+                        <figcaption>
+                            Figure 1. Airfoil terminology. The chord joins the leading and trailing edges;
+                            the camber line is midway between the upper and lower surfaces.
+                        </figcaption>
+                    </figure>
+                    <h2 id="naca">NACA four-digit series</h2>
+                    <p>
+                        The code gives geometry directly: the first digit is maximum camber as a
+                        percentage of chord, the second is the position of maximum camber in tenths of
+                        chord, and the last two are maximum thickness as a percentage of chord.
+                    </p>
+                    <div class="table-box">
+                        <table>
+                            <caption>Two common four digit sections.</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Designation</th>
+                                    <th scope="col">Camber</th>
+                                    <th scope="col">Position of camber</th>
+                                    <th scope="col">Thickness</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">NACA 0012</th>
+                                    <td>0 (symmetric)</td>
+                                    <td>n/a</td>
+                                    <td>12%of chord</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">NACA 2412</th>
+                                    <td>2% of chord</td>
+                                    <td>0.4 of chord</td>
+                                    <td>12% of chord</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>
+                        A symmetric section produces zero lift at zero angle of attack. A cambered
+                        section produces lift at zero angle, so its zero-lift angle is negative.
+                    </p>
+                    <h2 id="lift-curve">The lift curve</h2>
+                    <p>
+                        Thin airfoil theory predicts a lift-curve slope of 2&pi; per radian, about 0.11
+                        per degree, for a two-dimensional section.
+                    </p>
+                    <div class="equation">
+                        C<sub>l</sub> = 2&pi; (&alpha; &minus; &alpha;<sub>0</sub>)
+                    </div>
+                    <p class="equation-info">
+                        &alpha; angle of attack, &alpha;<sub>0</sub> zero-lift angle. Valid below stall
+                        for thin sections in attached flow.
+                    </p>
+                    <p>
+                        On a finite wing the slope is lower: <code>a = a<sub>0</sub> / (1 +
+                        a<sub>0</sub> / (&pi; e AR))</code>. <mark>High aspect ratio brings the wing
+                        closer to the two-dimensional value</mark>, which is one reason long, narrow
+                        wings are efficient.
+                    </p>
+                    <p>
+                        Stall happens when the boundary layer separates from the upper surface. The
+                        angle at which it occurs depends on the section, Reynolds number and surface
+                        condition, so quote it for a specific airfoil rather than as a universal figure.
+                    </p>
+                    <h2 id="references">References</h2>
+                    <ol class="references">
+                        <li>
+                            I. H. Abbott and A. E. von Doenhoff, <cite>Theory of Wing Sections</cite>,
+                            Dover.
+                        </li>
+                        <li>
+                            J. D. Anderson Jr., <cite>Fundamentals of Aerodynamics</cite>, McGraw-Hill.
+                        </li>
+                        <li>
+                            NASA Glenn Research Center, <a href="https://www.grc.nasa.gov/www/k-12/airplane/index.html">Beginner's
+                            Guide to Aeronautics</a>.
+                        </li>
+                    </ol>
+
+                    <!-- prev/next articles -->
+                    <nav class="page-links">
+                        <a class="prev" href="../aerodynamics/lift_drag.html">
+                            <small>Previous</small>Lift and drag
+                        </a>
+                        <a class="next" href="../aerodynamics/flight_dynamics.html">
+                            <small>Next</small>Filght dynamics
+                        </a>
+                    </nav>
+               </main>
+
+               <!-- right side, contents of page -->
+                <nav class="contents">
+                    <h2>On this page</h2>
+                    <ul>
+                        <li><a href="#geometry">Geometry</a></li>
+                        <li><a href="#naca">NACA four digit series</a></li>
+                        <li><a href="#lift-curve">The lift curve</a></li>
+                        <li><a href="#references">Refrences</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </body>
+</html>
