@@ -1,0 +1,86 @@
+/* tables, note boxes, tabs and examples */
+
+.table-box{
+    margin:1.25rem 0;
+    overflow-x:auto;
+}
+
+table{
+    font-size:0.9rem;
+    width:100%;
+    border-collapse:collapse;
+}
+caption{
+    font-size:0.85rem;
+    text-align:left;
+    padding-bottom:0.5rem;
+    color:grey;
+}
+
+th,
+td{
+    text-align:left;
+    padding:0.6rem 0.75rem;
+    vertical-align:top;
+    border-bottom:1px solid white;
+}
+th{
+    border-bottom:2px solid black;
+}
+tbody th{
+    border-bottom:1pxsolid white;
+}
+
+/* note box */
+.note{
+    margin: 1.5rem 0;
+    padding:0.75rem 1rem;
+    font-size:0.9rem;
+    border:1px solid white;
+}
+.note strong{
+    color:orangered;
+}
+
+/* tabs */
+.tabs{
+    margin:1.5rem 0;
+}
+.tabs input{
+    position:absoulte;
+    opacity:0;
+}
+.tabs label{
+    display:inline-block;
+    padding:0.5rem 1rem;
+    cursor:pointer;
+    border-bottom:2px solid transparent;
+    color:grey;
+}
+.tabs input:focus-visible + label{
+    outline: 2px solid orangered;
+}
+.tabs input:checked + label{
+    border-bottom-color:orangered;
+    font-weight:bold;
+    color:black;
+}
+.tab-content{
+    display:none;
+    padding-top:0.5rem;
+    border-top:1px solid white;
+}
+
+/* worked examples */
+details.example{
+    margin:1rem 0;
+    border:1px solid white;
+}
+details.example summary{
+    padding:0.7rem 1rem;
+    font-weight:bold;
+    cursor: pointer;
+}
+details.example p{
+    margin:0.5rem 1rem;
+}
