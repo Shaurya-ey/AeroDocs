@@ -1,0 +1,245 @@
+/* for basic styling / shared styles and header, home and footer. */
+
+*{
+    box-sizing: border-box;
+}
+html{
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+}
+body{
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.65;
+    background: white;
+    color: black;
+}
+
+a{
+    color: inherit;
+    text-decoration-color: orangered;
+}
+a:hover{
+    color: orangered;
+}
+a:focus-visible,
+label:focus-visible,
+summary:focus-visible{
+    outline: 2px solid orangered;
+    outline-offset: 2px;
+}
+
+/* higlighted text */
+mark{
+    padding: 0 0.15em;
+    color: inherit;
+    background: black;
+}
+
+/* header */
+.header{
+    display: flex;
+    position: sticky;
+    align-items: center;
+    padding: 0 0.15rem;
+    top: 0;
+    z-index: 10;
+    gap: 2rem;
+    height:3.5rem;
+    background: white;
+    border-bottom:1px solid white;
+}
+
+/* logo */
+.logo{
+    font-size: 1.2rem;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    text-decoration: none;
+}
+.logo span{
+    color:orangered;
+}
+
+/* header links */
+.menu{
+    display:flex;
+    gap:1.5rem;
+    font-size: 0.9rem;
+    margin-right:auto;
+}
+.menu a{
+    color:grey;
+    text-decoration: none;
+}
+.menu a:hover, .menu a.current{
+    color: black;
+}
+
+/* light/dark theme switch */
+.theme-button{
+    padding: 0.2rem 0.7rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+    border: 1px solid white;
+    color: grey;
+}
+
+/* buttons */
+.button{
+    display:inline-block;
+    font-size: 0.9rem;
+    text-decoration: none;
+    padding:0.55rem 1.1rem;
+    border: 1px solid black;
+    color: white;
+    background: black;
+}
+.button:hover{
+    border-color: orangered;
+    background: orangered;
+    color:white;
+}
+.button-light{
+    border-color: white;
+    background:transparent;
+    color:black;
+}
+.button:hover{
+    background:transparent;
+    color:orangered;
+}
+
+.buttons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0.75rem;
+    margin-top:1.5rem;
+}
+
+/* home page */
+.container{
+    max-width:80rem;
+    margin:0 auto;
+    padding:0 1.5rem;
+}
+
+.hero{
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    align-items: center;
+    gap:3rem;
+    padding:3.5rem 0 3rem;
+    border-bottom:1rem solid white;
+}
+.hero h1{
+    font-size:3rem;
+}
+.hero svg{
+    width:100%;
+    height:auto;
+    color:black;
+}
+
+/* Why section */
+.section-title{
+    font-family:Georgia, serif;
+    font-size:1.3rem;
+    margin:3rem 0 1rem;
+}
+
+/* three principles under why section */
+.ideas{
+    display:grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    margin-top:1.5rem;
+    gap:2rem;
+}
+.ideas dt{
+    font-family:Georgia, serif;
+    font-size: 1.05rem;
+    font-weight:bold;
+    margin-bottom:0.4rem;
+    padding-top:0.6rem;
+    border-top:2px solid black;
+}
+.ideas dd{
+    font-size:0.95rem;
+    margin:0;
+    color:grey;
+}
+
+/* knowledge area list */
+.topic-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+    border-top:1px solid black;
+}
+.topic-list li{
+    display:grid;
+    grid-template-columns: 11rem 1fr;
+    gap:1.5rem;
+    padding:0.9rem 0;
+    border-bottom: 1rem solid white;
+}
+.topic-list .topic-name{
+    font-weight: bold;
+}
+.topic-list .count{
+    font-size: 0.85rem;
+    color:grey;
+}
+
+/* airflow animation */
+.wind{
+    stroke-dasharray: 12 12;
+    animation: flow 2.4s linear infinite;
+}
+.wind.slow{
+    animation-duration:3.4s;
+}
+
+@keyframes flow{
+    to{
+        stroke-dashoffset: -48;
+    }
+}
+
+/* footer */
+.footer{
+    font-size:0.85rem;
+    margin-top:4rem;
+    padding:1.5rem 0 2.5rem;
+    border-top:1px solid white;
+    color:grey;
+}
+
+.footer-columns{
+    display:grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap:2rem;
+}
+.footer-columns h3{
+    font-size:0.8rem;
+    margin:0 0 0.5rem;
+    color:black;
+}
+.footer-columns ul{
+    margin:0;
+    padding:0;
+    list-style:none;
+}
+.footer-columns li{
+    padding:0.15rem 0;
+}
+
+/* dark theme */
+.wrapper{
+    min-height: 100vh;
+    background-color: white;
+}
+#theme:checked + .wrapper{
+    filter: invert(1) hue-rotate(180deg);
+}
