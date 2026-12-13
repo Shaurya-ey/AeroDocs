@@ -3,15 +3,20 @@
     <head>
         <meta charset="utf-8">
         <title>Lift and Drag</title>
+        <link rel="stylesheet" href="../assets/css/style.css">
+        <link rel="stylesheet" href="../assets/css/documentation.css">
+        <link rel="stylesheet" href="../assets/css/components.css">
+        <link rel="stylesheet" href="../assets/css/responsive.css">
     </head>
     <body>
+        <input type="checkbox" id="theme" class="hide">
         <div class="wrapper">
-            <header class="site-header">
-                <a class="brand" href="../index.html">Aero<span>Docs</span></a>
+            <header class="header">
+                <a class="logo" href="../index.html">Aero<span>Docs</span></a>
                 <!-- nav bar -->
-                <nav class="site-nav" aria-labelledby="primary">
-                    <a href="aerodynamics/lift_drag.html" aria-current="page">Aerodynamics</a>
-                    <a href="">Research library</a>
+                <nav class="menu">
+                    <a href="../aerodynamics/lift_drag.html" class="current">Aerodynamics</a>
+                    <a href="../research/resources.html">Research library</a>
                 </nav>
                 <!-- theme -->
                 <label class="theme">Light / dark</label>
@@ -23,29 +28,31 @@
                     <details open>
                         <summary>Aerodynamics</summary>
                         <ul>
-                            <li><a href="../aerodynamics/lift_drag.html" aria-current="page">Lift and drag</a></li>
-                            <li><a href="../aerodynamics/lift_drag.html">Airfoils</a></li>
+                            <li><a href="../aerodynamics/lift_drag.html" class="current">Lift and drag</a></li>
+                            <li><a href="../aerodynamics/airfoils.html">Airfoils</a></li>
                             <li><a href="../aerodynamics/flight_dynamics.html">Flight dynamics</a></li>
                         </ul>
                     </details>
                     <!-- rest sections -->
                     <details>
                         <summary>Propulsion</summary>
+                        <ul>
+                            <li><a href="../propulsion/rocket_propulsion.html">Rocket propulsion</a></li>
+                            <li><a href="../propulsion/jet_engines.html">Jet engines</a></li>
+                        </ul>
                     </details>
                     <details>
                         <summary>Avionics</summary>
-                    </details>
-                    <details>
-                        <summary>Electronics</summary>
-                    </details>
-                    <details>
-                        <sumamry>Communication</sumamry>
-                    </details>
-                    <details>
-                        <summary>Component library</summary>
+                        <ul>
+                            <li><a href="../avionics/sensors.html">Sensors</a></li>
+                            <li><a href="../avionics/navigation.html">Navigation and GNSS</a></li>
+                        </ul>
                     </details>
                     <details>
                         <summary>Research library</summary>
+                        <ul>
+                            <li><a href="../research/resources.html">External resources</a></li>
+                        </ul>
                     </details>
                 </nav>
 
@@ -66,8 +73,8 @@
                     </nav>
 
                     <h1>Lift and drag</h1>
-                    <p>The two aerodynamic forces that set an aircraft's performance, and the coefficients engineers use to compare wings of different size.</p>
-                    <p>Category: Aerodynamics &middot; Subcategory: Aerodynamic performance &middot; Level: introductory undergraduate</p>
+                    <p class="intro">The two aerodynamic forces that set an aircraft's performance, and the coefficients engineers use to compare wings of different size.</p>
+                    <p class="info">Category: Aerodynamics &middot; Subcategory: Aerodynamic performance &middot; Level: introductory undergraduate</p>
                     
                     <h2 id="definations">Definations</h2>
                     <p>Air moving over a body exerts a pressure on its surface and a shear stress along it. Summed
@@ -135,7 +142,7 @@
                         </div>
 
                         <div class="tabs-content drag-content">
-                            <div class="equation">D = &frac12; &rho; V&sup; S C<sub>D</sub></div>
+                            <div class="equation">D = &frac12; &rho; V&sup2; S C<sub>D</sub></div>
                                 <p class="equation-info">
                                     C<sub>D</sub> is the total drag coefficient, the sum of the components
                                     described below.
@@ -260,7 +267,9 @@
                             AR)</code>. High-aspect-ratio sailplane wings achieve high L/D by cutting
                             induced drag; low-drag fuselages and clean surfaces cut parasitic drag. 
                             </p>
-                            <h3 id="worked-example"Worked example></h3>
+
+
+                            <h3 id="worked-example">Worked example</h3>
                             <details class="example">
                                 <summary>
                                     Illustrative numbers for a small aircraft (not a specific type)
@@ -297,7 +306,7 @@
                             <h2 id="related">Related articles</h2>
                             <ul class="related">
                                 <li>
-                                    <a href="../research/">Research library: external resources</a>
+                                    <a href="../research/resources.html">Research library: external resources</a>
                                 </li>
                             </ul>
                             <p class="back-top">
@@ -317,7 +326,7 @@
                     <nav class="contents">
                     <h2>On this page</h2>
                     <ul>
-                        <li><a href="#definitions">Definitions</a></li>
+                        <li><a href="#definations">Definitions</a></li>
                         <li><a href="#equations">Force equations</a></li>
                         <li><a href="#drag-types">Components of drag</a></li>
                         <li><a href="#efficiency">Lift-to-drag ratio</a></li>

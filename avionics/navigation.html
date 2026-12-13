@@ -3,16 +3,20 @@
     <head>
         <meta charset="utf-8">
         <title>Navigation and GNSS</title>
-        <link rel="stylesheet" href="">
+        <link rel="stylesheet" href="../assets/css/style.css">
+        <link rel="stylesheet" href="../assets/css/documentation.css">
+        <link rel="stylesheet" href="../assets/css/components.css">
+        <link rel="stylesheet" href="../assets/css/responsive.css">
     </head>
     <body>
+        <input type="checkbox" id="theme" class="hide">
         <div class="wrapper">
             <!-- header -->
              <header class="header">
                 <a class="logo" href="../index.html">Aero<span>Docs</span></a>
                 <nav class="menu">
                     <a href="../aerodynamics/lift_drag.html">Aerodynamics</a>
-                    <a href="../research/">Research library</a>
+                    <a href="../research/resources.html">Research library</a>
                 </nav>
                 
                 <label class="theme-button" for="theme">Light / dark</label>
@@ -29,33 +33,26 @@
                             <li><a href="../aerodynamics/flight_dynamics.html">Flight dynamics</a></li>
                         </ul>
                     </details>
+                    <!-- rest sections -->
                     <details>
                         <summary>Propulsion</summary>
                         <ul>
-                            <li><a href="../propulsion/rocket-propulsion.html">Rocket propulsion</a></li>
-                            <li><a href="../propulsion/jet-engines.html">Jet engines</a></li>
+                            <li><a href="../propulsion/rocket_propulsion.html">Rocket propulsion</a></li>
+                            <li><a href="../propulsion/jet_engines.html">Jet engines</a></li>
                         </ul>
                     </details>
                     <details>
                         <summary>Avionics</summary>
                         <ul>
                             <li><a href="../avionics/sensors.html">Sensors</a></li>
-                            <li>
-                                <a href="../avionics/navigation.html" class="current">Navigation and GNSS</a>
-                            </li>
+                            <li><a href="../avionics/navigation.html" class="current">Navigation and GNSS</a></li>
                         </ul>
                     </details>
                     <details>
-                        <summary>Electronics</summary>
-                    </details>
-                    <details>
-                        <summary>Communication</summary>
-                    </details>
-                    <details>
-                        <summary>Component library</summary>
-                    </details>
-                    <details>
                         <summary>Research library</summary>
+                        <ul>
+                            <li><a href="../research/resources.html">External resources</a></li>
+                        </ul>
                     </details>
                 </nav>
 
@@ -74,7 +71,7 @@
                         A satellite navigation receiver turns timing signals from space into position,
                         velocity and time.
                     </p>
-                    <p class="intro">
+                    <p class="info">
                         Category: Avionics &middot; Subcategory: GNSS and navigation &middot; Level:
                         introductory
                     </p>
@@ -104,15 +101,15 @@
                                 </tr>
                                 <tr>
                                     <th scope="row">Galileo</th>
-                                    <th>European Union</th>
+                                    <td>European Union</th>
                                 </tr>
                                 <tr>
-                                    <th scope="col">GLONASS</th>
-                                    <th>Russia</th>
+                                    <th scope="row">GLONASS</th>
+                                    <td>Russia</th>
                                 </tr>
                                 <tr>
-                                    <th scope="col">BeiDou</th>
-                                    <th>China</th>
+                                    <th scope="row">BeiDou</th>
+                                    <td>China</th>
                                 </tr>
                             </tbody>
                         </table>
@@ -145,7 +142,7 @@
                         <a class="prev" href="../avionics/sensors.html">
                             <small>Previous</small>Sensors
                         </a>
-                        <a class="next" href="">
+                        <a class="next" href="../research/resources.html">
                             <small>Next</small>Power management
                         </a>
                     </nav>
@@ -156,7 +153,7 @@
                     <ul>
                         <li><a href="#principle">Principle</a></li>
                         <li><a href="#errors">Accuracy limits</a></li>
-                        <li><a href="#interface"></a>interface to a flight computer</li>
+                        <li><a href="#interface">interface to a flight computer</a></li>
                         <li><a href="#references">References</a></li>
                     </ul>
                 </nav>

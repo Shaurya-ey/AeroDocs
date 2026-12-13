@@ -22,13 +22,13 @@ td{
     text-align:left;
     padding:0.6rem 0.75rem;
     vertical-align:top;
-    border-bottom:1px solid white;
+    border-bottom:1px solid #cfcdc7;
 }
 th{
     border-bottom:2px solid black;
 }
 tbody th{
-    border-bottom:1pxsolid white;
+    border-bottom:1px solid #cfcdc7;
 }
 
 /* note box */
@@ -36,7 +36,7 @@ tbody th{
     margin: 1.5rem 0;
     padding:0.75rem 1rem;
     font-size:0.9rem;
-    border:1px solid white;
+    border:1px solid #cfcdc7;
 }
 .note strong{
     color:orangered;
@@ -47,7 +47,7 @@ tbody th{
     margin:1.5rem 0;
 }
 .tabs input{
-    position:absoulte;
+    position:absolute;
     opacity:0;
 }
 .tabs label{
@@ -68,13 +68,17 @@ tbody th{
 .tab-content{
     display:none;
     padding-top:0.5rem;
-    border-top:1px solid white;
+    border-top:1px solid #cfcdc7;
 }
-
+#tab-lift:checked ~ .lift-content,
+#tab-drag:checked ~ .drag-content,
+#tab-polar:checked ~ .polar-content {
+    display: block;
+}
 /* worked examples */
 details.example{
     margin:1rem 0;
-    border:1px solid white;
+    border:1px solid #cfcdc7;
 }
 details.example summary{
     padding:0.7rem 1rem;

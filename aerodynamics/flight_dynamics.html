@@ -1,51 +1,58 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <meta charset="tuf-8">
+        <meta charset="utf-8">
         <title>Flight dynamics</title>
-        <link rel="stylesheet" href="">
+        <link rel="stylesheet" href="../assets/css/style.css">
+        <link rel="stylesheet" href="../assets/css/documentation.css">
+        <link rel="stylesheet" href="../assets/css/components.css">
+        <link rel="stylesheet" href="../assets/css/responsive.css">
     </head>
     <body>
+        <input type="checkbox" id="theme" class="hide">
         <div class="wrapper">
             <header class="header">
                 <a class="logo" href="../index.html">Aero<span>Docs</span></a>
                 <nav class="menu">
-                    <a href="../aerodynamics/lift-and-drag.html">Aerodynamics</a>
+                    <a href="../aerodynamics/flight_dynamics.html">Aerodynamics</a>
                     <a href="../research/resources.html">Research library</a>
                 </nav>
 
                 <label class="theme-button" for="theme">Light / dark</label>
             </header>
 
-            <div class="caontainer layout">
+            <div class="container layout">
                  <!-- left sidebar with topics list -->
                  <nav class="sidebar">
                     <details open>
                         <summary>Aerodynamics</summary>
                         <ul>
                             <li><a href="../aerodynamics/lift_drag.html">Lift and drag</a></li>
-                            <li><a href="../research/">Research library</a></li>
+                            <li><a href="../aerodynamics/airfoils.html">Airfoils</a></li>
                             <li><a href="../aerodynamics/flight_dynamics.html" class="current">Flight dynamics</a></li>
                         </ul>
                     </details>
 
+                    <!-- rest sections -->
                     <details>
                         <summary>Propulsion</summary>
+                        <ul>
+                            <li><a href="../propulsion/rocket_propulsion.html">Rocket propulsion</a></li>
+                            <li><a href="../propulsion/jet_engines.html">Jet engines</a></li>
+                        </ul>
                     </details>
                     <details>
                         <summary>Avionics</summary>
-                    </details>
-                    <details>
-                        <summary>Electronics</summary>
-                    </details>
-                    <details>
-                        <summary>Communication</summary>
-                    </details>
-                    <details>
-                        <summary>Components library</summary>
+                        <ul>
+                            <li><a href="../avionics/sensors.html">Sensors</a></li>
+                            <li><a href="../avionics/navigation.html">Navigation and GNSS</a></li>
+                        </ul>
                     </details>
                     <details>
                         <summary>Research library</summary>
+                        <ul>
+                            <li><a href="../research/resources.html">External resources</a></li>
+                        </ul>
                     </details>
                  </nav>
 

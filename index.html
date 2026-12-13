@@ -2,110 +2,142 @@
 <html lang="en">
     <head>
         <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, inital-scale=1">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>AeroDocs - Aerospace knowledge and technical documentation</title>
-        <link rel="stylesheet" href="">
+        <link rel="stylesheet" href="assets/css/style.css">
+        <link rel="stylesheet" href="assets/css/responsive.css">
     </head>
     <body>
+        <input type="checkbox" id="theme" class="hide">
         <div class="wrapper">
             <!-- header -->
-            <header class="site-header">
-                <a class="brand" href="index.html">Aero<span>Docs</span></a>
+            <header class="header">
+                <a class="logo" href="index.html">Aero<span>Docs</span></a>
                 <!-- nav bar -->
-                <nav class="site-nav" aria-labelledby="primary">
+                <nav class="menu">
                     <a href="aerodynamics/lift_drag.html">Aerodynamics</a>
-                    <a href="">Research library</a>
+                    <a href="research/resources.html">Research library</a>
                 </nav>
                 <!-- theme -->
-                <label class="theme">Light / dark</label>
+                <label class="theme-button" for="theme">Light / dark</label>
             </header>
 
 
-            <main class="page" id="main">
+            <main class="container" id="main">
                 <!-- intro section -->
-                <section class="home-intro">
+                <section class="hero">
                     <div>
-                        <h1 id="intro-title">
-                            Aerospace engineering, documented in one place.
-                        </h1>
-                        <p>
-                            Explainations, equations and primary source links for people who build and study aircrafts, rockets, and flight electronics.
+                        <h1>Aerospace engineering, documented in one place.</h1>
+                        <p class="intro">
+                            Explainations, equations and primary source links for people who build and 
+                            study aircrafts, rockets, and flight electronics.
                         </p>
-                        <div class="button-row">
+                        <div class="buttons">
                             <a class="button" href="aerodynamics/lift_drag.html">Start Reading</a>
-                            <a class="button" href="">Research Library</a>
+                            <a class="button button-light" href="research/resources.html">Research Library</a>
                         </div>
                     </div>
+                    <svg viewBox="0 0 400 300" role="img" aria-label="Animated airflow around an airfoil">
+                        <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-opacity=".55">
+                            <path class="wind" d="M0 30 C100 30 140 26 205 26 S330 30 400 30"/>
+                            <path class="wind slow" d="M0 55 C100 55 140 47 205 47 S330 55 400 55"/>
+                            <path class="wind" d="M0 80 C100 80 140 66 205 66 S330 80 400 80"/>
+                            <path class="wind slow" d="M0 105 C100 105 140 83 205 83 S330 105 400 105"/>
+                            <path class="wind slow" d="M0 195 C100 195 140 205 205 205 S330 195 400 195"/>
+                            <path class="wind" d="M0 220 C100 220 140 227 205 227 S330 220 400 220"/>
+                            <path class="wind slow" d="M0 245 C100 245 140 249 205 249 S330 245 400 245"/>
+                            <path class="wind" d="M0 270 C100 270 140 272 205 272 S330 270 400 270"/>
+                        </g>
+                        <path d="M110 150 C140 128 220 124 300 146 C220 160 150 164 110 150 Z" fill="#f4f4f1" stroke="currentColor" stroke-width="2"/>
+                    </svg>
                 </section>
 
                 <!-- why title -->
-                <section aria-labelledby="why">
-                    <h2 class="section-title" id="why">Why AeroDocs exists?</h2>
+                <section>
+                    <h2 class="section-title">Why AeroDocs exists?</h2>
                     <p>Aerospace knowledge is scattered across agency handbooks, university notes, journal papers and manufacturer datasheets. Each source is authoritative in its own corner, but <mark>someone building a flight computer or a rocket has to stitch them together alone</mark>.</p>
                     <p>Aerodocs puts the core ideas in one consistent structure, written for readers who need to apply them, and points to the primary source whenever you need more depth.</p>
-                    <dl class="princi">
+                    
+                    
+                    <dl class="ideas">
                         <div>
                             <dt>Explained, then sourced</dt>
-                            <dd>Each article states the physics plainly, shows the equation, and ends with references to the original sources.</dd>
+                            <dd>Each article states the physics plainly, shows the equation, and ends with 
+                                references to the original sources.
+                            </dd>
                         </div>
                         <div>
                             <dt>Numbers you can follow</dt>
-                            <dd>Worked examples show the arithmetic step by step so you can cheeck it and reuse the method.</dd>
+                            <dd>Worked examples show the arithmetic step by step so you can cheeck it and 
+                                reuse the method.
+                            </dd>
                         </div>
                         <div>
                             <dt>Primary sources first</dt>
-                            <dd>Links go to NASA, the FAA, universities and manufacturers instead of summaries of summaries.</dd>
+                            <dd>Links go to NASA, the FAA, universities and manufacturers instead of summaries of 
+                                summaries.
+                            </dd>
                         </div>
                     </dl>
 
-                    <p>It is written for <mark>aerospace students, hobby rocketry and drone builders, and developers moving into flight softwares and avionics</mark>.</p>
+                    <p>It is written for <mark> aerospace students, hobby rocketry and drone builders, 
+                        and developers moving into flight softwares and avionics</mark>.
+                    </p>
 
                 </section>
 
                 <h2 class="section-title">Knowledge areas</h2>
-
-                <ul class="index-list">
+                <ul class="topic-list">
                     <li>
-                        <span class="name"><a href="propulsion/rocket_propulsion.html">Aerodynamics</a></span>
-                        <span>Lift and drag, airfoils, stability and flight dynamics. </span>
-                        <span class="status"></span>
+                        <span class="topic-name">
+                            <a href="aerodynamics/lift_drag.html">Aerodynamics</a>
+                        </span>
+                        <span>
+                            Lift and drag, airfoils, stability and flight dynamics.
+                            <span class="count">3 articles</span>
+                        </span>
                     </li>
                     <li>
-                        <span class="name"><a href="">Propulsion</a></span>
-                        <span>Rocket and jet engine fundamentals. </span>
-                        <span class="status"></span>
+                        <span class="topic-name">
+                            <a href="propulsion/rocket_propulsion.html">Propulsion</a>
+                        </span>
+                        <span>
+                            Rocket and jet engine fundamentals.
+                            <span class="count">2 articles</span>
+                        </span>
                     </li>
                     <li>
-                        <span class="name"><a href="">Electronics</a></span>
-                        <span>Power management and PCB layout for flight boards. </span>
-                        <span class="status"></span>
+                        <span class="topic-name"><a href="avionics/sensors.html">Avionics</a></span>
+                        <span>
+                            Sensors, barometric altitude and GNSS navigation.
+                            <span class="count">2 articles</span>
+                        </span>
                     </li>
                     <li>
-                        <span class="name"><a href="">Communication</a></span>
-                        <span>Serial interfaces, telemetry links and RF. </span>
-                        <span class="status"></span>
-                    </li>
-                    <li>
-                        <span class="name"><a href="">Component library</a></span>
-                        <span>Barometer, IMU and microcontroller refrences. </span>
-                        <span class="status"></span>
-                    </li>
-                    <li>
-                        <span class="name"><a href="">Research</a></span>
-                        <span>NASA, FAA, university and manufacturer sources. </span>
-                        <span class="status"></span>
+                        <span class="topic-name">
+                            <a href="research/resources.html">Research library</a>
+                        </span>
+                        <span>
+                            NASA, FAA, university and manufacturer sources.
+                            <span class="count">9 sources</span>
+                        </span>
                     </li>
                 </ul>
 
                     <!-- footer -->
                 <footer class="footer">
-                    <div class="grid">
+                    <div class="footer-columns">
                         <div>
                             <h3>Articles</h3>
                             <ul>
                                 <li><a href="aerodynamics/lift_drag.html">Lift and drag</a></li>
                                 <li><a href="aerodynamics/airfoils.html">Airfoils</a></li>
                                 <li><a href="aerodynamics/flight_dynamics.html">Flight dynamics</a></li>
+                                <li><a href="propulsion/rocket_propulsion.html">Rocket propulsion</a></li>
+                                <li><a href="propulsion/jet_engines.html">Jet engines</a></li>
+                                <li><a href="avionics/sensors.html">Sensors</a></li>
+                                <li><a href="avionics/navigation.html">Navigation and GNSS</a></li>
+                                <li><a href="research/resources.html">External resources</a></li>
                             </ul>
                         </div>
 
@@ -115,7 +147,7 @@
                                 <li><a href="https://ntrs.nasa.gov/">NASA technical Reports Server</a></li>
                                 <li><a href="https://www.grc.nasa.gov/www/k-12/airplane/index.html">NASA Glenn Beginner's Guide</a></li>
                                 <li><a href="https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak">FAA Pilot's Handbook</a></li>
-                                <li><a href="https://ocw.mit.edu/"></a>MIT OpenCourseWare</li>
+                                <li><a href="https://ocw.mit.edu/">MIT OpenCourseWare</a></li>
                             </ul>
                         </div>
 

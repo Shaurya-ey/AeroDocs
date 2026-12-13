@@ -33,8 +33,15 @@ summary:focus-visible{
 /* higlighted text */
 mark{
     padding: 0 0.15em;
+    background: rgba(201, 70, 29, 0.2);
     color: inherit;
-    background: black;
+    
+}
+
+/* to hide checkbox */
+.hide {
+    position: absolute;
+    opacity: 0;
 }
 
 /* header */
@@ -42,7 +49,7 @@ mark{
     display: flex;
     position: sticky;
     align-items: center;
-    padding: 0 0.15rem;
+    padding:0 0.15rem;
     top: 0;
     z-index: 10;
     gap: 2rem;
@@ -106,7 +113,7 @@ mark{
     background:transparent;
     color:black;
 }
-.button:hover{
+.button-light:hover{
     background:transparent;
     color:orangered;
 }
@@ -131,7 +138,7 @@ mark{
     align-items: center;
     gap:3rem;
     padding:3.5rem 0 3rem;
-    border-bottom:1rem solid white;
+    border-bottom:1px solid white;
 }
 .hero h1{
     font-size:3rem;
@@ -182,7 +189,7 @@ mark{
     grid-template-columns: 11rem 1fr;
     gap:1.5rem;
     padding:0.9rem 0;
-    border-bottom: 1rem solid white;
+    border-bottom: 1px solid white;
 }
 .topic-list .topic-name{
     font-weight: bold;
