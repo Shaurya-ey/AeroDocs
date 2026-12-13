@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Flight sensors</title>
+        <link rel="stylesheet" href="">
+    </head>
+    <body>
+        <div class="wrapper">
+            <header class="header">
+                <a class="logo" href="../index.html">Aero<span>Docs</span></a>
+                
+                <nav class="menu">
+                    <a href="../aerodynamics/lift_drag.html">Aerodynamics</a>
+                    <a href="../research/">Researvh library</a>
+                </nav>
+
+                <label class="theme-button" for="theme">Light / dark</label>
+
+            </header>
+            <div class="container layout">
+                <nav class="sidebar">
+                    <details>
+                        <summary>Aerodynamics</summary>
+                        <ul>
+                            <li><a href="../aerodynamics/lift_drag.html">Lift and drag</a></li>
+                            <li><a href="../aerodynamics/airfoils.html">Airfoils</a></li>
+                            <li><a href="../aerodynamics/flight_dynamics.html">Flight dynamics</a></li>
+                        </ul>
+                    </details>
+                    <details>
+                        <summary>Propulsion</summary>
+                        <ul>
+                            <li><a href="../propulsion/rocket-propulsion.html">Rocket propulsion</a></li>
+                            <li><a href="../propulsion/jet-engines.html">Jet engines</a></li>
+                        </ul>
+                    </details>
+                    <details>
+                        <summary>Avionics</summary>
+                        <ul>
+                            <li><a href="../avionics/sensors.html">Sensors</a></li>
+                            <li>
+                                <a href="../avionics/navigation.html" class="current">Navigation and GNSS</a>
+                            </li>
+                        </ul>
+                    </details>
+                    <details>
+                        <summary>Electronics</summary>
+                    </details>
+                    <details>
+                        <summary>Communication</summary>
+                    </details>
+                    <details>
+                        <summary>Component library</summary>
+                    </details>
+                    <details>
+                        <summary>Research library</summary>
+                    </details>
+                </nav>
+
+                <!-- main article -->
+                <main class="article" id="main">
+                    <nav class="breadcrumb" aria-label="Breadcrumb">
+                        <ol>
+                            <li><a href="../index.html">AeroDocs</a></li>
+                            <li>Avionics</li>
+                            <li>Flight sensors</li>
+                        </ol>
+                    </nav>
+
+                    <h1>Flight sensors</h1>
+                    <p class="intro">
+                        A flight computer only knows what its sensors report. Understanding what each
+                        sensor really measures explains most navigation errors.
+                    </p>
+                    <p class="intro">
+                        Category: Avionics and flight computers &middot; Subcategory: IMU and barometric
+                        sensors &middot; Level: introductory undergraduate
+                    </p>
+                    
+                    <h2 id="imu">Inertial measurement units</h2>
+                    <p>
+                        An IMU combines MEMS accelerometers and gyroscopes, often with a magnetometer.
+                        The accelerometer measures <em>specific force</em>, meaning acceleration minus
+                        gravity, so a stationary sensor reads 1 g upward. Gyroscopes measure angular
+                        rate. Attitude comes from integrating the rates, and <mark>integration
+                        accumulates error</mark>.
+                    </p>
+
+                    <div class="table-box">
+                        <table>
+                            <caption>Typical sensors in a small flight computer.</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Sensors</th>
+                                    <th scope="col">Measures</th>
+                                    <th scope="col">Main error sources</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Accelerometer</th>
+                                    <td>Specific force, in g or m/s&sup2;</td>
+                                    <td>Bias, noise, vibration, temperature drift</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Gyroscope</th>
+                                    <td>Angular rate, in deg/s</td>
+                                    <td>Bias instability, which causes attitude drift when integrated</td>
+                                </tr>
+                                <tr>
+                                    <th scope="col">Magnetometer</th>
+                                    <td>Magnetic feild vector</td>
+                                    <td>Hard and soft iron distorstion from nearby electronics and wiring</td>
+                                </tr>
+                                <tr>
+                                    <th scope="col">Barometer</th>
+                                    <td>Static pressure, in Pa</td>
+                                    <td>Temperature, airflow over the port, wheather changes</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2 id="barometer">Barometric altitude</h2>
+                    <p>
+                    Pressure falls predictably with height in the International Standard Atmosphere.
+                    In the troposphere the standard approximation is:
+                    </p>
+                    <div class="equation">
+                        h &asymp; 44330 &times; [1 &minus; (p / p<sub>0</sub>)<sup>1/5.255</sup>] metres
+                    </div>
+                    <p class="equation-info">
+                        p<sub>0</sub> = 101325 Pa is standard sea-level pressure. The result is pressure
+                        altitude. Real altitude differs whenever the actual atmosphere departs from the
+                        standard one.
+                    </p>
+
+
+                    <details class="example">
+                        <summary>Worked example (illustrative)</summary>
+                        <p>
+                        A reading of 90000 Pa gives p/p<sub>0</sub> &asymp; 0.888, and h &asymp; 44330
+                        &times; (1 &minus; 0.9777) &asymp; 990 m above the standard reference.
+                        </p>
+                    </details>
+
+
+                    <h2 id="fusion">Combining sensors</h2>
+                    <p>
+                        <mark>No single sensor is enough.</mark> Gyroscopes are smooth but drift,
+                        accelerometers give a gravity reference but are noisy in flight, and barometers
+                        are slow but stable. Flight computers fuse them with a complementary or Kalman
+                        filter. The detail of those filters is outside this article.
+                    </p>
+
+                    <figure class="figure">
+                        <svg viewBox="0 0 506 100" role="img" aria-label="Sensor fusion: each sensor covers another's weakness.">
+                        <g fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="10" y="28" width="100" height="44"/>
+                            <text x="60" y="55" text-anchor="middle">IMU</text>
+                            <path d="M110 50 h28 m-7 -5 l7 5 l-7 5" stroke="#c9461d"/>
+                            <rect x="138" y="28" width="100" height="44"/>
+                            <text x="188" y="55" text-anchor="middle">Barometer</text>
+                            <path d="M238 50 h28 m-7 -5 l7 5 l-7 5" stroke="#c9461d"/>
+                            <rect x="266" y="28" width="100" height="44"/>
+                            <text x="316" y="55" text-anchor="middle">Filter</text>
+                            <path d="M366 50 h28 m-7 -5 l7 5 l-7 5" stroke="#c9461d"/>
+                            <rect x="394" y="28" width="100" height="44"/>
+                            <text x="444" y="55" text-anchor="middle">State estimate</text>
+                        </g>
+                        </svg>
+                        <figcaption>
+                        Figure 1. Sensor fusion: each sensor covers another's weakness.
+                        </figcaption>
+                    </figure>
+
+
+                    <h2 id="references">References</h2>
+                    <ol class="references">
+                        <li>
+                        Component data: see the <a href="../components/index.html">component
+                        reference</a> for BMP390 and ICM-42688-P.
+                        </li>
+                        <li>International Standard Atmosphere, ISO 2533.</li>
+                    </ol>
+
+
+                    <p class="back-top">
+                        <a class="button button-light" href="#main">Back to top</a>
+                    </p>
+
+                    <nav class="page-links">
+                        <a class="prev" href="../propulsion/jet_engines.html">
+                            <small>Previous</small>Jet engines
+                        </a>
+                        <a class="next" href="../avionics/navigation.html">
+                            <small>Next</small>Navigaition and GNSS
+                        </a>
+                    </nav>
+
+                    <nav class="contents">
+                        <h2>On this page</h2>
+                        <ul>
+                            <li><a href="#imu">Intertial measurement units</a></li>
+                            <li><a href="#barometer">Barometric altitude</a></li>
+                            <li><a href="#fusion">Combinig sensors</a></li>
+                            <li><a href="#references">References</a></li>
+                        </ul>
+                    </nav>
+                </main>   
+            </div>
+        </div>
+    </body>
+</html>
