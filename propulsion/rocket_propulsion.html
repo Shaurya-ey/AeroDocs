@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Rocket Propulsion</title>
+        <link rel="stylesheet" href="">
+    </head>
+    <body>
+        <div class="wrapper">
+            <header class="header">
+                <a class="logo" href="../index">Aero<span>Docs</span></a>
+                <nav class="menu">
+                    <a href="../aerodynamics/lift_drag.html">Aerodynamics</a>
+                    <a href="../research/resources.html">Reseasrch library</a>
+                </nav>
+                <label class="theme-button" for="theme">Light / dark</label>
+            </header>
+
+            <div class="conatiner layout">
+                <nav class="sidebar">
+                    <details>
+                        <summary>Aerodynamics</summary>
+                        <ul>
+                            <li><a href="../aerodynamics/lift_drag.html">Lift and drag</a></li>
+                            <li><a href="../aerodynamics/airfoils.html">Airfoils</a></li>
+                            <li><a href="../aerodynamics/flight_dynamics.html">Flight dynamics</a></li>
+                        </ul>
+                    </details>
+                    <details open>
+                        <summary>Propulsion</summary>
+                        <ul>
+                            <li><a href="../propulsion/rocket_propulsion.html" class="current">Rocketpropulsion</a></li>
+                            <li><a href="../propulsion/jet_engines.html">Jet engines</a></li>
+                        </ul>
+                    </details>
+                    <details>
+                        <summary>Avionics</summary>
+                        <ul>
+                            <li><a href="../avionics/sensors.html">Sensors</a></li>
+                            <li><a href="../avionics/navigation.html">Navigation and GNSS</a></li>
+                        </ul>
+                    </details>
+                    <details>
+                        <summary>Research library</summary>
+                        <ul>
+                            <li><a href="../research/resources.html">External resources</a></li>
+                        </ul>
+                    </details>
+                </nav>
+                <!-- main article -->
+                <main class="article" id="main">
+                    <nav class="breadcrumb" aria-label="Breadcrumb">
+                        <ol>
+                            <li><a href="../index.html">AeroDocs</a></li>
+                            <li>Propulsion</li>
+                            <li>Rocket propulsion</li>
+                        </ol>
+                    </nav>
+
+                    <h1>Rocket propulsion</h1>
+                    <p class="intro">
+                        A rocket carries its own reaction mass, so its performance comes down to how
+                        fast it throws that mass out and how much of the vehicle is propellant.
+                    </p>
+                    <p class="info">
+                        Category: Propulsion &middot; Subcategory: Rocket propulsion fundamentals
+                        &middot; Level: introductory undergraduate
+                    </p>
+                    <h2 id="thrust">Thrust</h2>
+                    <p>
+                        A rocket engine accelerates propellant through a nozzle. Thrust has a momentum
+                        part and a pressure part:
+                    </p>
+                    <div class="equation">
+                        F = &#7745; v<sub>e</sub> + (p<sub>e</sub> &minus; p<sub>a</sub>) A<sub>e</sub>
+                    </div>
+                    <p class="equation-info">
+                        &#7745; propellant mass flow rate, v<sub>e</sub> exhaust velocity at the nozzle
+                        exit, p<sub>e</sub> exit pressure, p<sub>a</sub> ambient pressure, A<sub>e</sub>
+                        exit area. The pressure term vanishes when the nozzle is perfectly expanded.
+                    </p>
+                    <p>
+                        Because p<sub>a</sub> falls with altitude, thrust increases as a rocket climbs.
+                        This is why a sea-level nozzle is a compromise and vacuum stages use larger
+                        expansion ratios.
+                    </p>
+
+                    
+                    <figure class="figure">
+                        <svg viewBox="0 0 520 200" role="img" aria-label="De Laval nozzle">
+                            <g fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M30 60 H130 C180 60 200 85 230 85 C280 85 360 50 440 40"/>
+                                <path d="M30 140 H130 C180 140 200 115 230 115 C280 115 360 150 440 160"/>
+                                <path d="M30 60 V140"/>
+                                <path d="M30 100 H440" stroke-dasharray="4 5" stroke-width="1"/>
+                                <path d="M450 100 h50 m-8 -5 l8 5 l-8 5" stroke="#c9461d" stroke-width="2.5"/>
+                                <text x="55" y="105">Chamber</text>
+                                <text x="200" y="75">Throat</text>
+                                <text x="395" y="182">Exit</text>
+                                <text x="450" y="90">Exhaust</text>
+                            </g>
+                        </svg>
+                        <figcaption>
+                            Figure 1. Converging-diverging (de Laval) nozzle. Flow reaches Mach 1 at the
+                            throat and accelerates further in the diverging section.
+                        </figcaption>
+                    </figure>
+
+
+                    <h2 id="isp">Specific impulse</h2>
+                    <p>
+                        Specific impulse measures thrust obtained per unit weight flow of propellant. It
+                        is quoted in seconds and is independent of the unit system:
+                    </p>
+                    <div class="equation">
+                        I<sub>sp</sub> = F / (&#7745; g<sub>0</sub>),&nbsp; g<sub>0</sub> = 9.80665
+                        m/s&sup2;
+                    </div>
+                    <p class="equation-info">
+                        Multiplying I<sub>sp</sub> by g<sub>0</sub> gives the effective exhaust velocity
+                        in m/s.
+                    </p>
+
+
+                    <h2 id="rocket-equation">The rocket equation</h2>
+                    <p>
+                        The Tsiolkovsky equation gives the velocity change available from a given
+                        propellant fraction, ignoring gravity and drag losses:
+                    </p>
+                    <div class="equation">
+                        &Delta;v = I<sub>sp</sub> g<sub>0</sub> ln(m<sub>0</sub> / m<sub>f</sub>)
+                    </div>
+                    <p class="equation-info">
+                        m<sub>0</sub> initial mass, m<sub>f</sub> final mass after burnout.
+                    </p>
+                    <p>
+                        The logarithm is the central design constraint: <mark>each extra increment of
+                        &Delta;v demands an exponentially larger mass ratio</mark>, which is the reason
+                        for staging.
+                    </p>
+
+                    
+                    <details class="example">
+                        <summary>Worked example (illustrative)</summary>
+                        <p>
+                        With I<sub>sp</sub> = 300 s and a mass ratio of 10: &Delta;v = 300 &times;
+                        9.80665 &times; ln 10 &asymp; 6.8 km/s. Reaching low Earth orbit needs roughly
+                        9 to 10 km/s once gravity and drag losses are included, so one stage at this
+                        mass ratio is not enough.
+                        </p>
+                    </details>
+
+
+                    <h2 id="propellants">Propellant classes</h2>
+                    <div class="table-box">
+                        <table>
+                        <caption>
+                            Approximate vacuum specific impulse by propellant class. Values are typical
+                            ranges and vary by engine and expansion ratio.
+                        </caption>
+                        <thead>
+                            <tr>
+                            <th scope="col">Propellant class</th>
+                            <th scope="col">Typical I<sub>sp</sub> (vacuum)</th>
+                            <th scope="col">Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                            <th scope="row">Solid</th>
+                            <td>about 250 to 280 s</td>
+                            <td>Simple and storable; cannot be throttled or shut down easily.</td>
+                            </tr>
+                            <tr>
+                            <th scope="row">Kerosene / liquid oxygen</th>
+                            <td>about 300 to 350 s</td>
+                            <td>Dense propellants, compact tanks.</td>
+                            </tr>
+                            <tr>
+                            <th scope="row">Hydrogen / liquid oxygen</th>
+                            <td>about 440 to 460 s</td>
+                            <td>
+                                Highest I<sub>sp</sub> of common chemical pairs; low density needs large
+                                tanks.
+                            </td>
+                            </tr>
+                        </tbody>
+                        </table>  
+                    </div>
+
+                    
+                    <h2 id="references">References</h2>
+                    <ol class="references">
+                        <li>
+                        G. P. Sutton and O. Biblarz, <cite>Rocket Propulsion Elements</cite>, Wiley
+                        (multiple editions).
+                        </li>
+                        <li>
+                        NASA Glenn Research Center, <a href="https://www.grc.nasa.gov/www/k-12/airplane/index.html">Beginner's
+                        Guide to Aeronautics</a>, rocket pages.
+                        </li>
+                    </ol>
+                    <p class="back-top">
+                        <a class="button button-light" href="#main">Back to top</a>
+                    </p>
+
+
+                    <nav class="page-links">
+                        <a class="prev" href="../aerodynamics/flight_dynamics.html"><small>Previous</small>Flight dynamics</a>
+                        <a class="next" href="../propulsion/jet_engines.html"><small>Next</small>Jet engines</a>
+                    </nav>
+                </main>
+
+
+                <nav class="contents">
+                <h2>On this page</h2>
+                <ul>
+                    <li><a href="#thrust">Thrust</a></li>
+                    <li><a href="#isp">Specific impulse</a></li>
+                    <li><a href="#rocket-equation">The rocket equation</a></li>
+                    <li><a href="#propellants">Propellant classes</a></li>
+                    <li><a href="#references">References</a></li>
+                </ul>
+                </nav>
+            </div>
+        </div>
+    </body>
+</html>
