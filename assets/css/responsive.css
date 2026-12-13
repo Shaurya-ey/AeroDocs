@@ -1,0 +1,57 @@
+/*  layout for smaller screens */
+
+
+/* tablets */
+@media (max-width: 992px){
+    .layout{
+        grid-template-columns:13rem 1fr;
+    }
+    .contents{
+        display:none;
+    }
+}
+
+/* phones */
+@media (max-width: 704px){
+    .header{
+        gap:1rem;
+        padding:0 1rem;
+    }
+    .menu{
+        gap:1rem;
+    }
+
+    .layout,
+    .hero,
+    .ideas,
+    .footer-columns{
+        grid-template-columns: 1fr;
+        gap:1.5rem;
+    }
+
+    h1{
+        font-size: 2rem;
+    }
+    .hero h1{
+        font-size:2rem;
+    }
+    .sidebar{
+        position:static;
+        max-height:none;
+        padding:1rem 0 0;
+    }
+    .topic-list li{
+        grid-template-columns: 1fr;
+        gap:0.2rem;
+    }
+}
+
+/* to turn off animations */
+@media (prefers-reduced-motion: reduce){
+    html{
+        scroll-behavior: auto;
+    }
+    .wind{
+        animation:none;
+    }
+}
