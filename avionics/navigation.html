@@ -3,162 +3,140 @@
     <head>
         <meta charset="utf-8">
         <title>Navigation and GNSS</title>
-        <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon.jpg">
-        <link rel="stylesheet" href="../assets/css/style.css">
-        <link rel="stylesheet" href="../assets/css/documentation.css">
-        <link rel="stylesheet" href="../assets/css/components.css">
-        <link rel="stylesheet" href="../assets/css/responsive.css">
+        <link rel="stylesheet" href="">
     </head>
     <body>
-        <input type="checkbox" id="theme" class="hide">
         <div class="wrapper">
-            <!-- header -->
-             <header class="header">
-                <a class="logo" href="../index.html">Aero<span>Docs</span></a>
+            <header class="header">
+                <a class="logo" href="../aerodynamics/lift_drag.html">Aero<span>Docs</span></a>
+                <a href="../research/resources.html">Research library</a>
                 <nav class="menu">
                     <a href="../aerodynamics/lift_drag.html">Aerodynamics</a>
-                    <a href="../research/resources.html">Research library</a>
+                    <a href="../research/resources.html">Research Library</a>
                 </nav>
-                
-                <label class="theme-button" for="theme">Light / dark</label>
+            </header>
 
-             </header>
 
-             <div class="container layout">
+            <div class="container layout">
                 <nav class="sidebar">
-                    <details>
+                    <!-- Aerodynamics section  -->
+                    <details open>
                         <summary>Aerodynamics</summary>
                         <ul>
-                            <li><a href="../aerodynamics/lift_drag.html">Lift and drag</a></li>
-                            <li><a href="../aerodynamics/airfoils.html">Airfoils</a></li>
-                            <li><a href="../aerodynamics/flight_dynamics.html">Flight dynamics</a></li>
+                            <li><a href="../aerodynamics/lift_drag.html">Lift and Drag</a></li>
+                            <li><a href="../aerodynamics/airfoils.htm">Airfoils</a></li>
+                            <li><a href="../aerodynamics/flight_dynamics.html">Flight Dynamics</a></li>
                         </ul>
                     </details>
-                    <!-- rest sections -->
+                    <!-- Propulsion section -->
                     <details>
-                        <summary>Propulsion</summary>
+                        <sumamry>Propulsion</sumamry>
                         <ul>
-                            <li><a href="../propulsion/rocket_propulsion.html">Rocket propulsion</a></li>
-                            <li><a href="../propulsion/jet_engines.html">Jet engines</a></li>
+                            <li><a href="../propulsion/rocket_propulsion.html">Rocket Propulsion</a></li>
+                            <li><a href="../propulsion/jet_engines.html">Jet Engines</a></li>
                         </ul>
                     </details>
+                    <!-- Avionics section -->
                     <details>
-                        <summary>Avionics</summary>
+                        <sumamry>Avionics</sumamry>
                         <ul>
                             <li><a href="../avionics/sensors.html">Sensors</a></li>
-                            <li><a href="../avionics/navigation.html" class="current">Navigation and GNSS</a></li>
+                            <li><a class="current" href="../avionics/navigation.html">Navigation and GNSS</a></li>
                         </ul>
                     </details>
+                    <!-- Research Library section -->
                     <details>
-                        <summary>Research library</summary>
+                        <sumamry>Research Library</sumamry>
                         <ul>
-                            <li><a href="../research/resources.html">External resources</a></li>
+                            <li><a href="../research/resources.html">Research Library</a></li>
                         </ul>
                     </details>
-                </nav>
+                    
 
-                <!-- main article -->
-                <main class="article" id="main">
-                    <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <!-- here we go into the real content -->
+                    <main class="article" id="main">
+                        <nav class="breadcrumb" aria-label="Breadcrumb">
+                            <ol>
+                                <li><a href="../index.html">AeroDocs</a></li>
+                                <li>Aerodynamics</li>
+                                <li>Navigation and GNSS</li>
+                            </ol>
+                        </nav>
+                        
+
+                        <!-- intro -->
+                        <h1>Navigation and GNSS</h1>
+                        <p class="intro">A satellite navigation receiver turns timing signals from space into position, velocity and time.</p>
+                        <p class="info">Category: Avionics &middot; Subcategory: GNSS and navigation &middot;
+                            Level: introductory
+                        </p>
+
+                        <!-- other section -->
+                        <h2 id="principle">Principle</h2>
+                        <p>Each satellite broadcasts its position and the time of transmission. The receiver measures how long the signal took, giving a distance called a <mark>pseudorange</mark>. Three distances fix a position in space, but the receiver clock is inexact, so <mark>at least four satellites are needed</mark> to solve for three position coordinates and the clock offset.</p>
+                        <div class="table-box">
+                            <table>
+                                <caption>Global constellation</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">System</th>
+                                        <th scope="col">Operator</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">GPS</th>
+                                        <td>United States</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Galileo</th>
+                                        <td>European Union</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">GLONASS</th>
+                                        <td>Russia</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">BeiDou</th>
+                                        <td>China</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+
+                        <h2 id="errors">Accuracy limits</h2>
+                        <p>Ionospheric delay, signal reflections (multipath) and satellite geometry all degrade the fix. Geometry is summarised by dilution of precision (DOP): satellites spread across the sky give a low DOP and a better solution. Consumer receivers with a clear sky view typically report errors of a few metres.</p>
+
+                        <h2 id="interface">Interface to a flight computer</h2>
+                        <p>Most modules stream NMEA 0183 text sentences over UART, which a microcontroller parses for latitude, longitude, altitude and time. High-altitude or high-speed vehicles need particular care: <mark>many receivers stop reporting a fix above set altitude and velocity limits</mark>, so check the module datasheet for its limits and for any flight or airborne mode.</p>
+
+                        <!-- Whom do I refering to? -->
+                        <h2 id="references">References</h2>
                         <ol>
-                            <li><a href="../index.html">AeroDocs</a></li>
-                            <li>Avionics</li>
-                            <li>Navigation and GNSS</li>
-                        </ol>
-                    </nav>
+                            <li>E. D. Kaplan and C. J. Hegarty,<cite>Understanding GPS/GNSS: Principles and Applications</cite>, Artech House.</li>
+                            <li>NMEA 0183 interface standard, National Marine Electronics Association.</li>
+                        </ol>  
 
-                    <h1>Navigation and GNSS</h1>
-                    <p class="intro">
-                        A satellite navigation receiver turns timing signals from space into position,
-                        velocity and time.
-                    </p>
-                    <p class="info">
-                        Category: Avionics &middot; Subcategory: GNSS and navigation &middot; Level:
-                        introductory
-                    </p>
+                        <!-- prev/next articles -->
+                        <nav class="page-links">
+                        <a class="prev" href="../avionics/sensors.html"><small>Previous</small>Sensorsg</a>
+                        <a class="next" href="../research/resources.html"><small>Next</small>Power management</a>
+                        </nav>
+                    </main>
 
-                    <h2 id="principle">Principle</h2>
-                    <p>
-                        Each satellite broadcasts its position and the time of transmission. The 
-                        receiver measures how long the signal took, giving a distance called a 
-                        <mark>pseudorange</mark>. Three distances fix a position in space, but the 
-                        receiver clock is inexact, so <mark>at least four satellites are needed</mark>
-                        to solve for three position coordinates and the clock offset. 
-                    </p>
-
-                    <div class="table-box">
-                        <table>
-                            <caption>Global constellation</caption>
-                            <thead>
-                                <tr>
-                                    <th scope="col">System</th>
-                                    <th scope="col">Operator</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <th scope="row">GPS</th>
-                                    <td>United States</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row">Galileo</th>
-                                    <td>European Union</th>
-                                </tr>
-                                <tr>
-                                    <th scope="row">GLONASS</th>
-                                    <td>Russia</th>
-                                </tr>
-                                <tr>
-                                    <th scope="row">BeiDou</th>
-                                    <td>China</th>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <h2 id="errors">Accuracy limits</h2>
-                    <p>
-                        Ionospheric delay, signal reflections (multipath) and satellite geometry all
-                        degrade the fix. Geometry is summarised by dilution of precision (DOP):
-                        satellites spread across the sky give a low DOP and a better solution. Consumer
-                        receivers with a clear sky view typically report errors of a few metres.  
-                    </p>
-                    <h2 id="interface">Interface to a flight computer</h2>
-                    <p>
-                        Most modules stream NMEA 0183 text sentences over UART, which a microcontroller
-                        parses for latitude, longitude, altitude and time. High-altitude or high-speed
-                        vehicles need particular care: <mark>many receivers stop reporting a fix above
-                        set altitude and velocity limits</mark>, so check the module datasheet for its
-                        limits and for any flight or airborne mode.
-                    </p>
-                    <h2 id="references">References</h2>
-                    <ol class="references">
-                        <li>
-                        E. D. Kaplan and C. J. Hegarty, <cite>Understanding GPS/GNSS: Principles and
-                        Applications</cite>, Artech House.
-                        </li>
-                        <li>NMEA 0183 interface standard, National Marine Electronics Association.</li>
-                    </ol>
-
-                    <nav class="page-links">
-                        <a class="prev" href="../avionics/sensors.html">
-                            <small>Previous</small>Sensors
-                        </a>
-                        <a class="next" href="../research/resources.html">
-                            <small>Next</small>Power management
-                        </a>
-                    </nav>
-                </main> 
-
-                <nav class="contents">
-                    <h2>On this page</h2>
-                    <ul>
-                        <li><a href="#principle">Principle</a></li>
-                        <li><a href="#errors">Accuracy limits</a></li>
-                        <li><a href="#interface">interface to a flight computer</a></li>
-                        <li><a href="#references">References</a></li>
-                    </ul>
+                        <!-- contents page -->
+                        <nav class="contents">
+                            <h2>On this page</h2>
+                            <ul>
+                                <li><a href="#principal">Principal</a></li>
+                                <li><a href="#errors">Accuracy limits</a></li>
+                                <li><a href="#interface">interface to a flight computer</a></li>
+                                <li><a href="#references">References</a></li>
+                            </ul>
+                        </nav>
                 </nav>
-             </div>
+            </div>
         </div>
     </body>
 </html>
