@@ -2,9 +2,9 @@
 
 
 /* tablets */
-@media (max-width: 1000px) {
+@media (max-width: 1200px) {
     .layout{
-        grid-template-columns:12rem minmax(0, 1fr);
+        grid-template-columns:14rem minmax(0, 1fr) 13rem;
         gap:2em;
     }
     .contents{

@@ -108,8 +108,9 @@ mark{
     color:white;
 }
 .button-light{
-    border-color: white;
+    border-color: orangered;
     color:black;
+    background: white;
 }
 .button-light:hover{
     background:white;
@@ -133,7 +134,7 @@ mark{
     font-size: 2.8rem;
     line-height: 1.15;
 }
-.hero {
+.hero > div{
     max-width: 60ch;
 }
 .hero img{
@@ -143,7 +144,7 @@ mark{
 }
 
 /* Why section */
-.section-title{
+.sec-title{
     font-family:Georgia, serif;
     font-size:1.5rem;
     margin:3rem 0 1rem;
@@ -191,7 +192,6 @@ mark{
     font-size: 0.85rem;
     color:grey;
 }
-
 
 /* footer */
 .footer{
