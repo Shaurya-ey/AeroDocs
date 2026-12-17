@@ -24,46 +24,46 @@ a:hover{
     color: orangered;
 }
 a:focus-visible,
-label:focus-visible,
 summary:focus-visible{
     outline: 2px solid orangered;
     outline-offset: 2px;
 }
-
-/* higlighted text */
 mark{
-    padding: 0 0.15em;
-    background: rgba(201, 70, 29, 0.2);
+    padding:0 0.15em;
+    background: white;
     color: inherit;
-    
+}
+.wrapper{
+    min-height: 100vh;
 }
 
-/* to hide checkbox */
-.hide {
-    position: absolute;
-    opacity: 0;
+.container{
+    width: min(100% - 3rem, 80rem);
+    margin: 0 auto;
 }
+
 
 /* header */
 .header{
     display: flex;
     position: sticky;
     align-items: center;
-    padding:0 0.15rem;
+    min-height: 3.5rem;
+    padding:0 1.5rem;
     top: 0;
-    z-index: 10;
     gap: 2rem;
-    height:3.5rem;
+    z-index: 5;
     background: white;
     border-bottom:1px solid white;
 }
 
 /* logo */
 .logo{
-    font-size: 1.2rem;
+    font-size: 1.5rem;
     font-family: Georgia, serif;
     font-weight: bold;
     text-decoration: none;
+    color: black;
 }
 .logo span{
     color:orangered;
@@ -73,32 +73,31 @@ mark{
 .menu{
     display:flex;
     gap:1.5rem;
-    font-size: 0.9rem;
+    font-size: 1rem;
     margin-right:auto;
 }
 .menu a{
     color:grey;
     text-decoration: none;
 }
-.menu a:hover, .menu a.current{
+.menu a:hover, 
+.menu a.current{
     color: black;
 }
 
-/* light/dark theme switch */
-.theme-button{
-    padding: 0.2rem 0.7rem;
-    font-size: 0.85rem;
-    cursor: pointer;
-    border: 1px solid white;
-    color: grey;
-}
 
 /* buttons */
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
 .button{
-    display:inline-block;
-    font-size: 0.9rem;
+    display: inline-block;
+    font-size: 1rem;
     text-decoration: none;
-    padding:0.55rem 1.1rem;
+    padding:0.55rem 1rem;
     border: 1px solid black;
     color: white;
     background: black;
@@ -110,49 +109,43 @@ mark{
 }
 .button-light{
     border-color: white;
-    background:transparent;
     color:black;
 }
 .button-light:hover{
-    background:transparent;
+    background:white;
     color:orangered;
 }
 
-.buttons{
-    display:flex;
-    flex-wrap:wrap;
-    gap:0.75rem;
-    margin-top:1.5rem;
-}
 
 /* home page */
-.container{
-    max-width:80rem;
-    margin:0 auto;
-    padding:0 1.5rem;
-}
-
 .hero{
     display:grid;
     grid-template-columns:1.1fr 1fr;
     align-items: center;
     gap:3rem;
-    padding:3.5rem 0 3rem;
+    padding:3.5rem 0;
     border-bottom:1px solid white;
 }
 .hero h1{
-    font-size:3rem;
+    max-width: 16ch;
+    margin: 0 0 1rem;
+    font-family: Georgia, serif;
+    font-size: 2.8rem;
+    line-height: 1.15;
 }
-.hero svg{
+.hero {
+    max-width: 60ch;
+}
+.hero img{
+    display:block;
     width:100%;
-    height:auto;
-    color:black;
+    height: auto;
 }
 
 /* Why section */
 .section-title{
     font-family:Georgia, serif;
-    font-size:1.3rem;
+    font-size:1.5rem;
     margin:3rem 0 1rem;
 }
 
@@ -199,20 +192,6 @@ mark{
     color:grey;
 }
 
-/* airflow animation */
-.wind{
-    stroke-dasharray: 12 12;
-    animation: flow 2.4s linear infinite;
-}
-.wind.slow{
-    animation-duration:3.4s;
-}
-
-@keyframes flow{
-    to{
-        stroke-dashoffset: -48;
-    }
-}
 
 /* footer */
 .footer{
@@ -240,13 +219,4 @@ mark{
 }
 .footer-columns li{
     padding:0.15rem 0;
-}
-
-/* dark theme */
-.wrapper{
-    min-height: 100vh;
-    background-color: white;
-}
-#theme:checked + .wrapper{
-    filter: invert(1) hue-rotate(180deg);
 }

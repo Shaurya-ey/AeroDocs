@@ -10,9 +10,9 @@
 }
 
 /* lest sidebar */
-.sidebar, .contents{
+.sidebar, 
+.contents{
     position:sticky;
-    align-self: start;
     overflow-y: auto;
     font-size:0.85rem;
     padding:2rem 0;
@@ -50,29 +50,6 @@
     border-left-color: orangered;
     color:black;
 }
-
-/* "On this page" section */
-.contents h2{
-    font-size: 0.8rem;
-    font-family: Arial, sans-serif;
-    margin:0 0 0.5rem;
-    padding:0;
-    border:none;
-    color:grey;
-}
-.contents a{
-    display:block;
-    padding:0.2rem 0;
-    text-decoration:none;
-    color:grey;
-}
-.contents a:hover{
-    color:orangered;
-}
-.contents .sub{
-    padding-left:0.9rem;
-}
-
 /* article vbody */
 .article{
     max-width: 44rem;
@@ -143,42 +120,36 @@ code{
     font-size:0.9em;
 }
 
-/* Equation boxes */
-.equation{
-    margin:1.25rem 0 ;
-    padding:0.9rem 1.25rem;
-    font-size:1.05rem;
-    font-family:"Courier New", monospace ;
-    overflow-x:auto;
-    background-color: #eceae6;
-    border-left:3px solid orangered;
-}
-.equation-info{
-    font-size:0.9rem;
-    color:grey;
-}
 
 /* figs */
 .figure{
     margin:2rem 0;
-}
-.figure svg{
-    height:auto;
-    width:100%;
-    background-color:#eceae6;
-    border:1px solid white;
-    color:black;
-}
-.figure svg text{
-    font-family:Arial, sans-serif;
-    font-size: 12px;
-    fill: currentColor;
 }
 
 figcaption{
     font-size:0.85rem;
     margin-top:0.5rem;
     color:grey;
+}
+.contents h2{
+    margin:0 0 0.5rem;
+    padding:0;
+    border:0;
+    color:grey;
+    font-family:Arial, sans-serif;
+    font-size: 0.85;
+}
+.contents a{
+    display: block;
+    padding: 0.2rem 0;
+    color:grey;
+    text-decoration:none;
+}
+.contents a:hover{
+    color:orangered;
+}
+.contents .sub{
+    padding-left:1rem;
 }
 
 
@@ -190,6 +161,7 @@ figcaption{
 .references li{
     margin-bottom:0.5rem;
 }
+.references,
 .related{
     padding-left:1.2rem;
 }
