@@ -3,12 +3,16 @@
     <head>
         <meta charset="utf-8">
         <title>Jet engines</title>
-        <link rel="stylesheet" href="">
+        <link rel="icon" href="../assets/images/favicon.jpg">
+        <link rel="stylesheet" href="../assets/css/style.css">
+        <link rel="stylesheet" href="../assets/css/responsive.css">
+        <link rel="stylesheet" href="../assets/css/components.css">
+        <link rel="stylesheet" href="../assets/css/documentation.css">
     </head>
     <body>
         <div class="wrapper">
             <header class="header">
-                <a class="logo" href="../aerodynamics/lift_drag.html">Aero<span>Docs</span></a>
+                <a class="logo" href="../index.html">Aero<span>Docs</span></a>
                 <a href="../research/resources.html">Research library</a>
                 <nav class="menu">
                     <a href="../aerodynamics/lift_drag.html">Aerodynamics</a>
@@ -24,13 +28,13 @@
                         <summary>Aerodynamics</summary>
                         <ul>
                             <li><a href="../aerodynamics/lift_drag.html">Lift and Drag</a></li>
-                            <li><a href="../aerodynamics/airfoils.htm">Airfoils</a></li>
+                            <li><a href="../aerodynamics/airfoils.html">Airfoils</a></li>
                             <li><a href="../aerodynamics/flight_dynamics.html">Flight Dynamics</a></li>
                         </ul>
                     </details>
                     <!-- Propulsion section -->
                     <details>
-                        <sumamry>Propulsion</sumamry>
+                        <summary>Propulsion</summary>
                         <ul>
                             <li><a href="../propulsion/rocket_propulsion.html">Rocket Propulsion</a></li>
                             <li><a class="current" href="../propulsion/jet_engines.html">Jet Engines</a></li>
@@ -38,7 +42,7 @@
                     </details>
                     <!-- Avionics section -->
                     <details>
-                        <sumamry>Avionics</sumamry>
+                        <summary>Avionics</summary>
                         <ul>
                             <li><a href="../avionics/sensors.html">Sensors</a></li>
                             <li><a href="../avionics/navigation.html">Navigation and GNSS</a></li>
@@ -46,12 +50,12 @@
                     </details>
                     <!-- Research Library section -->
                     <details>
-                        <sumamry>Research Library</sumamry>
+                        <summary>Research Library</summary>
                         <ul>
                             <li><a href="../research/resources.html">Research Library</a></li>
                         </ul>
                     </details>
-                    
+                </nav>    
 
                     <!-- here we go into the real content -->
                     <main class="article" id="main">
@@ -69,7 +73,7 @@
                         <h2 id="architecture">Architecture</h2>
                         <p>The engine follows the Brayton cycle: compression, constant-pressure heat addition, then expansion.</p>
                         <figure class="figure">
-                            <img alt="Turbojet core" class="article-img" loading="lazy" src="">
+                            <img alt="Turbojet core" class="article-img" loading="lazy" src="../assets/images/turbojet.png">
                             <figcaption>Figure 1. Turbojet core. A turbofan adds a large fan driven by the turbine, and part of the airflow bypasses the core.</figcaption>
                         </figure>
 
@@ -127,8 +131,8 @@
 
                         <!-- prev/next articles -->
                         <nav class="page-links">
-                            <a class="prev" href="../propulsion/rocket_propulsion.html"><small>Previous</small>Rocket propulsion</a>
-                            <a class="next" href="../avionics/sensors.html"><small>Next</small>Sensors</a>
+                                <a class="prev" href="../propulsion/rocket_propulsion.html"><small>Previous</small>Rocket propulsion</a>
+                                <a class="next" href="../avionics/sensors.html"><small>Next</small>Sensors</a>
                             </nav>
                     </main>
 
@@ -137,13 +141,11 @@
                             <h2>On this page</h2>
                             <ul>
                                 <li><a href="#architecture">Architecture</a></li>
-                                <li><a href="#thrust">Thurst</a></li>
+                                <li><a href="#thrust">Thrust</a></li>
                                 <li><a href="#bypass">Bypass ratio</a></li>
                                 <li><a href="#references">References</a></li>
                             </ul>
                         </nav>
-                        
-                </nav>
             </div>
         </div>
     </body>

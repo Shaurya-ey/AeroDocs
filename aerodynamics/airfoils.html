@@ -3,12 +3,16 @@
     <head>
         <meta charset="utf-8">
         <title>Airfoils</title>
-        <link rel="stylesheet" href="">
+        <link rel="icon" href="../assets/images/favicon.jpg">
+        <link rel="stylesheet" href="../assets/css/style.css">
+        <link rel="stylesheet" href="../assets/css/documentation.css">
+        <link rel="stylesheet" href="../assets/css/components.css">
+        <link rel="stylesheet" href="../assets/css/responsive.css">
     </head>
     <body>
         <div class="wrapper">
             <header class="header">
-                <a class="logo" href="../aerodynamics/lift_drag.html">Aero<span>Docs</span></a>
+                <a class="logo" href="../index.html">Aero<span>Docs</span></a>
                 <a href="../research/resources.html">Research library</a>
                 <nav class="menu">
                     <a href="../aerodynamics/lift_drag.html">Aerodynamics</a>
@@ -24,13 +28,13 @@
                         <summary>Aerodynamics</summary>
                         <ul>
                             <li><a href="../aerodynamics/lift_drag.html">Lift and Drag</a></li>
-                            <li><a class="current" href="../aerodynamics/airfoils.htm">Airfoils</a></li>
+                            <li><a class="current" href="../aerodynamics/airfoils.html">Airfoils</a></li>
                             <li><a href="../aerodynamics/flight_dynamics.html">Flight Dynamics</a></li>
                         </ul>
                     </details>
                     <!-- Propulsion section -->
                     <details>
-                        <sumamry>Propulsion</sumamry>
+                        <summary>Propulsion</summary>
                         <ul>
                             <li><a href="../propulsion/rocket_propulsion.html">Rocket Propulsion</a></li>
                             <li><a href="../propulsion/jet_engines.html">Jet Engines</a></li>
@@ -38,7 +42,7 @@
                     </details>
                     <!-- Avionics section -->
                     <details>
-                        <sumamry>Avionics</sumamry>
+                        <summary>Avionics</summary>
                         <ul>
                             <li><a href="../avionics/sensors.html">Sensors</a></li>
                             <li><a href="../avionics/navigation.html">Navigation and GNSS</a></li>
@@ -46,110 +50,109 @@
                     </details>
                     <!-- Research Library section -->
                     <details>
-                        <sumamry>Research Library</sumamry>
+                        <summary>Research Library</summary>
                         <ul>
                             <li><a href="../research/resources.html">Research Library</a></li>
                         </ul>
                     </details>
+                </nav>    
+
+                <!-- here we go into the real content -->
+                <main class="article" id="main">
+                    <nav class="breadcrumb" aria-label="Breadcrumb">
+                        <ol>
+                            <li><a href="../index.html">AeroDocs</a></li>
+                            <li>Aerodynamics</li>
+                            <li>Airfoils</li>
+                        </ol>
+                    </nav>
                     
 
-                    <!-- here we go into the real content -->
-                    <main class="article" id="main">
-                        <nav class="breadcrumb" aria-label="Breadcrumb">
-                            <ol>
-                                <li><a href="../index.html">AeroDocs</a></li>
-                                <li>Aerodynamics</li>
-                                <li>Airfoils</li>
-                            </ol>
-                        </nav>
-                        
+                    <!-- intro -->
+                    <h1>Airfoils</h1>
+                    <p class="intro">An airfoil is the cross-section of a wing. A few geometric parameters decide how much lift it and where it stalls.</p>
+                    <p class="info">Category: Aerodynamics &middot; Subcategory: Airfoils and wing geometery &middot;
+                        Level 1: Inductory undergrad
+                    </p>
 
-                        <!-- intro -->
-                        <h1>Airfoils</h1>
-                        <p class="intro">An airfoil is the cross-section of a wing. A few geometric parameters decide how much lift it and where it stalls.</p>
-                        <p class="info">Category: Aerodynamics &middot; Subcategory: Airfoils and wing geometery &middot;
-                            Level 1: Inductory undergrad
-                        </p>
-
-                        <!-- other section -->
-                        <h2 id="geometry">Geometry</h2>
-                        <p>The <mark>chord</mark> is the stright line from leading edge to trailing edge. <mark>Camber</mark> is the curvature of the mean line between the surfaces, and thickness is measured perpendicular to that line. Angle of attack is the angle between the chord and the oncoming flow.</p>
-                        <figure class="figure">
-                            <img alt="airfoil" class="article-img" loading="lazy" src="">
-                            <figcaption>Figure1. Airfoil terminology. The chord joins the leadingand trial edges; the camber line is midway between the upper and lower surfaces.</figcaption>
-                        </figure>
+                    <!-- other section -->
+                    <h2 id="geometry">Geometry</h2>
+                    <p>The <mark>chord</mark> is the stright line from leading edge to trailing edge. <mark>Camber</mark> is the curvature of the mean line between the surfaces, and thickness is measured perpendicular to that line. Angle of attack is the angle between the chord and the oncoming flow.</p>
+                    <figure class="figure">
+                        <img alt="airfoil" class="article-img" loading="lazy" src="../assets/images/330px-Airfoil_geometry.svg.png">
+                        <figcaption>Figure1. Airfoil terminology. The chord joins the leadingand trial edges; the camber line is midway between the upper and lower surfaces.</figcaption>
+                    </figure>
 
 
-                        <h2 id="naca">Naca four digit series</h2>
-                        <p>The code gives geometry directly: the first digit is maximum camber as a percentage of chord, the second is the position of maximum camber in tenths of chord, and the last two are maximum thickness as a percentage of chord.</p>
+                    <h2 id="naca">Naca four digit series</h2>
+                    <p>The code gives geometry directly: the first digit is maximum camber as a percentage of chord, the second is the position of maximum camber in tenths of chord, and the last two are maximum thickness as a percentage of chord.</p>
 
-                        <!-- Tables wow!! -->
-                        <div class="table-box">
-                            <table>
-                                <caption>Two common four digit sections.</caption>
-                                <thead>
-                                    <tr>
-                                        <th scope="col">Designation</th>
-                                        <th scope="col">Camber</th>
-                                        <th scope="col">Position of camber</th>
-                                        <th scope="col">Thickness</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <th scope="row">NACA 0012</th>
-                                        <td>0 (symmetric)</td>
-                                        <td>n/a</td>
-                                        <td>12% of chord</td>
-                                    </tr>
-                                    <tr>
-                                        <th scope="row">NACA 2412</th>
-                                        <td>2% of chord</td>
-                                        <td>0.4 of chord</td>
-                                        <td>12% of chord</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <p>A symmetric section produces zero lift at zero angle of attack. A cambered section produces lift at zero angle, so its zero-lift angle is negative.</p>
-
-
-                        <h2 id="lift-curve">Lift Curve</h2>
-                        <p>Thin airfoil theory predicts a lift-curve slope of 2&pi; per radian, about 0.11 per degree, for a two-dimensional section.</p>
-                        <div class="equation">
-                            C<sub>l</sub>= 2&pi; (&alpha; &minus; &alpha;<sub>0</sub>)
-                        </div>
-                        <p class="equation-info">&alpha; angle of attack, &alpha;<sub>0</sub>zero-lift angle. Valid below stall for thin sections in attached flow.</p>
-                        <p>On a finite wing the slopw is lower:<code>a = a<sub>0</sub>/ (1 + a<sub>0</sub>/ (&pi; e AR)).</code><mark>High aspect ratio brings the wing closer to the two-dimensional value</mark>, which is one reason long, narrow wings are efficient.</p>
-                        <p>Stall happens when the boundary layer separates from the upper surface. The angle at which it occurs depends on the section, Reynolds number and surface condition, so quote it for a specific airfoil rather than as a universal figure.</p>
+                    <!-- Tables wow!! -->
+                    <div class="table-box">
+                        <table>
+                            <caption>Two common four digit sections.</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Designation</th>
+                                    <th scope="col">Camber</th>
+                                    <th scope="col">Position of camber</th>
+                                    <th scope="col">Thickness</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">NACA 0012</th>
+                                    <td>0 (symmetric)</td>
+                                    <td>n/a</td>
+                                    <td>12% of chord</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">NACA 2412</th>
+                                    <td>2% of chord</td>
+                                    <td>0.4 of chord</td>
+                                    <td>12% of chord</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>A symmetric section produces zero lift at zero angle of attack. A cambered section produces lift at zero angle, so its zero-lift angle is negative.</p>
 
 
-                        <!-- Whom do I refering to? -->
-                        <h2 id="references">References</h2>
-                        <ol>
-                            <li>I. H. Abbott and A. E. von Doenhoff,<cite>Theory of wing sections</cite>, Dover.</li>
-                            <li>J. D. Anderson Jr.,<cite>Fundamentals of Aerodynamics</cite>, McGraw Hill.</li>
-                            <li>NASA Glenn Research Center,<a href="https://www.grc.nasa.gov/www/k-12/airplane/index.html">Beginner's.</a></li>
-                        </ol>  
+                    <h2 id="lift-curve">Lift Curve</h2>
+                    <p>Thin airfoil theory predicts a lift-curve slope of 2&pi; per radian, about 0.11 per degree, for a two-dimensional section.</p>
+                    <div class="equation">
+                        C<sub>l</sub>= 2&pi; (&alpha; &minus; &alpha;<sub>0</sub>)
+                    </div>
+                    <p class="equation-info">&alpha; angle of attack, &alpha;<sub>0</sub>zero-lift angle. Valid below stall for thin sections in attached flow.</p>
+                    <p>On a finite wing the slopw is lower:<code>a = a<sub>0</sub>/ (1 + a<sub>0</sub>/ (&pi; e AR)).</code><mark>High aspect ratio brings the wing closer to the two-dimensional value</mark>, which is one reason long, narrow wings are efficient.</p>
+                    <p>Stall happens when the boundary layer separates from the upper surface. The angle at which it occurs depends on the section, Reynolds number and surface condition, so quote it for a specific airfoil rather than as a universal figure.</p>
 
-                        <!-- prev/next articles -->
-                        <nav class="page-links">
+
+                    <!-- Whom do I refering to? -->
+                    <h2 id="references">References</h2>
+                    <ol>
+                        <li>I. H. Abbott and A. E. von Doenhoff,<cite>Theory of wing sections</cite>, Dover.</li>
+                        <li>J. D. Anderson Jr.,<cite>Fundamentals of Aerodynamics</cite>, McGraw Hill.</li>
+                        <li>NASA Glenn Research Center,<a href="https://www.grc.nasa.gov/www/k-12/airplane/index.html">Beginner's.</a></li>
+                    </ol>  
+
+                    <!-- prev/next articles -->
+                    <nav class="page-links">
                         <a class="prev" href="../aerodynamics/lift_drag.html"><small>Previous</small>Lift and Drag</a>
                         <a class="next" href="../aerodynamics/flight_dynamics.html"><small>Next</small>Flight Dynamics</a>
-                        </nav>
-                    </main>
+                    </nav>
+                </main>
 
-                        <!-- contents page -->
-                        <nav class="contents">
-                        <h2>On this page</h2>
-                        <ul>
-                            <li><a href="#geometry">Geometry</a></li>
-                            <li><a href="#naca">NACA four digit series</a></li>
-                            <li><a href="#lift-curve">Lift curve</a></li>
-                            <li><a href="#references">References</a></li>
-                        </ul>
-                        </nav>
-                </nav>
+                    <!-- contents page -->
+                    <nav class="contents">
+                    <h2>On this page</h2>
+                    <ul>
+                        <li><a href="#geometry">Geometry</a></li>
+                        <li><a href="#naca">NACA four digit series</a></li>
+                        <li><a href="#lift-curve">Lift curve</a></li>
+                        <li><a href="#references">References</a></li>
+                    </ul>
+                    </nav>  
             </div>
         </div>
     </body>
